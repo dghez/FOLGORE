@@ -42,7 +42,7 @@ In components, do not call `events.on/off` directly; use the composables below s
 - `useEvent(event, cb, priority)` — bind/unbind an event bus listener over the component lifecycle
 - `usePageTransitionEvent(event, cb)` — like `useEvent` but scoped to the current route (fires only when the transition involves this page)
 - `useSeo({ title, description, image })` — per-page meta tags; base values are constants at the top of `app/composables/useSeo.js`
-- `useStaticStore(id)` / `useReactiveStore(id)` — Pinia access; static returns the raw store (destructure actions), reactive returns `storeToRefs` (destructure state). New stores must be registered in the `stores` map inside both composables.
+- `useStaticStore(id)` / `useReactiveStore(id)` — Pinia access; static returns the raw store (destructure actions), reactive returns `storeToRefs` (destructure state). New stores must be registered in the `stores` map inside both composables. Call them at the top of `<script setup>` (or the plugin/composable body), before any other logic, so store bindings are defined once and available to everything below.
 - `useTransitionType()` — shared state that selects which transition the middleware runs
 
 ### Page transitions (`app/middleware/page-transition.global.js`)

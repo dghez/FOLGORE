@@ -34,10 +34,16 @@ Always `…/<Name>/index.vue`. Never `Foo.vue` as a lone file in `components/`.
 
 Use `useEvent` / `usePageTransitionEvent` so listeners unbind on unmount. Do not call `events.on` / `events.off` directly in Vue SFCs. See [event-bus](event-bus.md).
 
+## Stores in components
+
+Call `useStaticStore` / `useReactiveStore` at the top of `<script setup>`, before any other logic. See [new-store](new-store.md).
+
 ## Skeleton
 
 ```vue
 <script setup>
+const { isDebug } = useReactiveStore('main')
+
 defineProps({
     label: {
         type: String,

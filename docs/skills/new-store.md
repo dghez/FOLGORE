@@ -12,6 +12,7 @@ Adds a FOLGORE Pinia store and registers it in both `useStaticStore` and `useRea
    - `app/composables/useReactiveStore.js`
 3. Missing either registration throws `Cant find <id> store`.
 4. Do not call `useMainStore()` (or the raw store) from components — use the helpers.
+5. Call `useStaticStore` / `useReactiveStore` at the **top** of `<script setup>` (or of the plugin/composable body), before refs, computed, events or functions — not inside callbacks, `onMounted` or helpers.
 
 ## Define
 
@@ -43,7 +44,10 @@ const stores = {
 
 ## Access
 
+Store calls go first in the script, grouped together:
+
 ```js
+// top of <script setup>
 // actions / setters — raw store
 const { setItems } = useStaticStore('cart')
 
