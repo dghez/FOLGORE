@@ -56,3 +56,7 @@ const { items } = useReactiveStore('cart')
 ```
 
 Example in-repo: `app/plugins/debug.js` uses `useStaticStore('main')` for `setIsDebug`.
+
+Main store state (`app/stores/store.js`): `isDebug`, `isMenuOpened`, `isFirstLoad` (cold load vs navigation, set by the page-transition middleware — see [page-transitions](page-transitions.md)).
+
+Destructuring the raw store (`useStaticStore`) copies the **current value** of state, not a ref: use it for one-off reads like `isFirstLoad`, and `useReactiveStore` for state the template or watchers must follow.

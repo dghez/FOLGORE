@@ -49,6 +49,8 @@ In components, do not call `events.on/off` directly; use the composables below s
 
 All transitions are defined in this global middleware using GSAP timelines. It emits `PAGE_TRANSITION_{ENTER,LEAVE}_{START,END}` on the event bus with the timeline attached (`{ to, from, el, tl }`), so pages hook into transitions via `usePageTransitionEvent` and add tweens to `tl` rather than editing the middleware. Navigation is blocked (`abortNavigation`) while a transition is in flight.
 
+The middleware also ends the first load: the main store's `isFirstLoad` is `true` on a cold load and set to `false` (never back) on the first real navigation, before the new page is created. Pages read it once at setup with `const { isFirstLoad } = useStaticStore('main')` to tell a cold load from a navigation (enter events don't fire on a cold load).
+
 ## Conventions and gotchas
 
 - Site identity (URL, name) is configured in the `site` key of `nuxt.config.ts` and duplicated in `useSeo.js` constants — a new project must update both.

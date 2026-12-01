@@ -24,6 +24,27 @@ Payload: `{ to, from, el, tl }`.
 
 `usePageTransitionEvent` scopes callbacks: enter only when `to.name` matches the current route; leave when `from.name` matches.
 
+## Cold load vs navigation: `isFirstLoad`
+
+`isFirstLoad` (main store) is `true` until the first real navigation. The middleware sets it to `false` (never back) when `from.fullPath !== to.fullPath`, after the `isTransitioning` abort check (a blocked navigation doesn't count) and before the new page is created, so that page already reads `false`. The initial load also runs the middleware, with `from === to`, and leaves it `true`.
+
+Read it **once** at setup from the raw store, as a plain copy: it tells this page how it was opened and must not change while the page lives.
+
+```js
+// top of <script setup>
+const { isFirstLoad } = useStaticStore('main') // plain value, not reactive
+
+onMounted(() => {
+    if (isFirstLoad) {
+        // cold load: no enter event, animate here
+    }
+})
+```
+
+Inside `PAGE_TRANSITION_ENTER_*` callbacks it is always `false` (enter events don't run on a cold load); it matters in code that runs in both cases (setup, `onMounted`, shared helpers).
+
+Do not use `useReactiveStore('main')` for it: the ref flips to `false` on the next navigation, while the page is leaving.
+
 ## Prefer registered GSAP effects
 
 From `app/plugins/gsap.js` (also see [gsap-lenis](gsap-lenis.md)):
@@ -33,7 +54,7 @@ From `app/plugins/gsap.js` (also see [gsap-lenis](gsap-lenis.md)):
 
 ## Gotchas
 
-1. **First load** — `onBeforeEnter` / enter events do **not** run on cold visit. First-paint motion → `onMounted` or Intro.
+1. **First load** — `onBeforeEnter` / enter events do **not** run on cold visit. First-paint motion → `onMounted` or Intro. To branch on how a page was opened, read `isFirstLoad` from the main store (see below).
 2. **Leave scroll freeze** — middleware captures `$scroll.y`, jumps Lenis to `0` immediately, absolute-positions the leaving page. Do not call `window.scrollTo` during transitions.
 3. **Nav lock** — `abortNavigation()` while `isTransitioning`. Rapid clicks fail until the timeline finishes.
 4. **`useTransitionType()`** — defaults to `'page'`. Middleware sets `t.name` from it but does **not** branch on type yet. Changing `.value` only names the transition until middleware gains `t.name` logic. Do not invent extra middleware files.

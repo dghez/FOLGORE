@@ -10,9 +10,17 @@ let isTransitioning = false
  */
 
 export default defineNuxtRouteMiddleware((to, from) => {
+    const store = useStaticStore('main')
+
     if (isTransitioning) {
         console.log("BLOCKED: Transition already in progress")
         return abortNavigation()
+    }
+
+    // the initial load runs this too, with from === to: the first real navigation ends the first load,
+    // before the new page is created, so it already reads false (after the abort check: a blocked navigation doesn't count)
+    if (store.isFirstLoad && from.fullPath !== to.fullPath) {
+        store.setIsFirstLoad(false)
     }
 
     const transitionType = useTransitionType()
