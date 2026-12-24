@@ -13,6 +13,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Changed
 
+- README header (logo that follows the GitHub light/dark theme, tagline, badges) and intro line
 - Site identity lives only in the `useSeo.js` constants, imported by `nuxt.config.ts`
 - `useSeo` only sets the tags a page overrides; titles read `WEBSITE NAME - Page`
 - `useSeo` tags use `key` instead of `hid`

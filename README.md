@@ -1,6 +1,17 @@
-# FOLGORE - Nuxt4 Starter with Lenis / Tailwind
 
-![version](https://img.shields.io/badge/version-0.1.0-blue) ![updated](https://img.shields.io/badge/updated-2026--12--20-lightgrey)
+
+<p align="center"><img src="brand/logo-github.svg" alt="FOLGORE" width="420"></p>
+
+<p align="center">Yet another Nuxt starter, but this one hits</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/updated-2026--12--20-lightgrey" alt="updated">
+</p>
+
+---
+
+Nuxt 4 starter for animation-heavy sites: Lenis, GSAP, Tailwind 4, page transitions.
 
 It is what it is. You may like it or not, i don't care. 
 This is still under development, subjected to changes.
@@ -13,7 +24,7 @@ Things to add or fix next: [BACKLOG.md](BACKLOG.md)
 
 ## Versioning
 
-Version lives in `package.json` and follows [SemVer](https://semver.org): minor for new pieces (plugin, composable, component), patch for fixes, major for breaking changes to how a project built on FOLGORE is wired. Every change goes under `Unreleased` in [CHANGELOG.md](CHANGELOG.md); on release, rename that section to the new version and date, bump `package.json`, update the version and updated badges under the title, and tag (`git tag v0.2.0`).
+Version lives in `package.json` and follows [SemVer](https://semver.org): minor for new pieces (plugin, composable, component), patch for fixes, major for breaking changes to how a project built on FOLGORE is wired. Every change goes under `Unreleased` in [CHANGELOG.md](CHANGELOG.md); on release, rename that section to the new version and date, bump `package.json`, update the version and updated badges under the logo, and tag (`git tag v0.2.0`).
 
 
 

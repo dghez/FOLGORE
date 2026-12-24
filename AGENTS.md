@@ -57,7 +57,7 @@ The middleware also ends the first load: the main store's `isFirstLoad` is `true
 - Global CSS lives in `app/assets/css/` (`main.css` imports `typography.css`, `variables.css`, `tailwind.css`). The root font size is fluid (based on `--size` in `variables.css`), so `rem` values scale with the viewport — prefer `rem` over `px`.
 - Layout primitives: `.site-max` (padded container) and `.main-grid` (6-col mobile / 12-col desktop grid) from `main.css`.
 - `<LibraryImage />` for static images (lazy load + fade-in), `<LibraryJesperMedia />` for CMS media objects (responsive image/video, not ready for use).
-- Log every change under `Unreleased` in `CHANGELOG.md` (Keep a Changelog format). Ideas for later go in `BACKLOG.md`, not in code TODOs. Version is in `package.json` (SemVer); on release also update the version and updated badges under the README title.
+- Log every change under `Unreleased` in `CHANGELOG.md` (Keep a Changelog format). Ideas for later go in `BACKLOG.md`, not in code TODOs. Version is in `package.json` (SemVer); on release also update the version and updated badges under the README logo.
 - Do not commit `.DS_Store`, `dist`, `.output`, or `.nuxt`.
 
 ## Skills (AI-agnostic)
