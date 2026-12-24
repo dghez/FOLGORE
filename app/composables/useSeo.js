@@ -1,10 +1,11 @@
 export const BASE_URL = "https://website.com"
+export const REPO_URL = "https://github.com/dghez/FOLGORE"
 export const DESCRIPTION = 'Description for website'
 export const SHARE_IMAGE = BASE_URL + '/share.jpg'
 export const SHARE_IMAGE_WIDTH = 1200
 export const SHARE_IMAGE_HEIGHT = 630
 export const BASE_TITLE_TEMPLATE = 'WEBSITE NAME'
-export const MAIN_COLOR = '#000000'
+export const MAIN_COLOR = '#1f2bff'
 export const TWITTER_HANDLE = '@dghez_'
 
 export const useSeo = (

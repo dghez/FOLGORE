@@ -43,6 +43,10 @@
     --color-black: #080808;
     --color-white: #f7f8f9;
     --color-grey: #555;
+    --color-blue: #1f2bff;
+    --color-blue-deep: #1a23e0;
+    --color-lime: #d2ff1f;
+    --color-navy: #0a0d4d;
     --color-debug: #ff0000
 }
 
@@ -51,6 +55,7 @@
 ────────────────────────────────────────────── */
 @theme {
     --font-main: var(--font-main);
+    --font-display: var(--font-display);
     --spacing: 0.1rem;
 }
 

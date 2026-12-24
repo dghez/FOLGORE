@@ -53,9 +53,11 @@ The middleware also ends the first load: the main store's `isFirstLoad` is `true
 
 ## Conventions and gotchas
 
-- Site identity (URL, name, description, share image, theme color, Twitter handle) lives only in the constants at the top of `app/composables/useSeo.js`; `nuxt.config.ts` imports them. A new project updates them there and replaces the placeholder `public/share.jpg` (1200x630).
+- This is the `website` branch: the FOLGORE product site, built on the starter. The starter lives on `main` and stays neutral. Merge `main` into `website`, never the other way; starter fixes go on `main` first. `CHANGELOG.md` is the starter's: don't log site changes there.
+- Site identity (URL, name, description, share image, theme color, Twitter handle) lives only in the constants at the top of `app/composables/useSeo.js` (also `REPO_URL`, for the header and homepage links); `nuxt.config.ts` imports them. A new project updates them there and replaces `public/share.jpg` (1200x630).
 - Global CSS lives in `app/assets/css/` (`main.css` imports `typography.css`, `variables.css`, `tailwind.css`). The root font size is fluid (based on `--size` in `variables.css`), so `rem` values scale with the viewport — prefer `rem` over `px`.
 - Layout primitives: `.site-max` (padded container) and `.main-grid` (6-col mobile / 12-col desktop grid) from `main.css`.
+- Brand: blue `#1f2bff`, lime `#d2ff1f` and navy `#0a0d4d` are the `blue`, `lime` and `navy` Tailwind colors (navy is for text on lime, `blue-deep` for shapes on the blue background). `<Logo />` is the animated logo (`:animated="false"` for a still one), `<LogoMark />` the bolt alone, in the current text color. The body font is Kanit. The display font is Folgore Saetta (`font-display`, used by `.f-h1`): capitals only, a single weight, already slanted. Logo SVGs and the installable font are in `brand/`; icons and `share.jpg` in `public/` are FOLGORE's, so a new project replaces them.
 - `<LibraryImage />` for static images (lazy load + fade-in), `<LibraryJesperMedia />` for CMS media objects (responsive image/video, not ready for use).
 - Log every change under `Unreleased` in `CHANGELOG.md` (Keep a Changelog format). Ideas for later go in `BACKLOG.md`, not in code TODOs. Version is in `package.json` (SemVer); on release also update the version and updated badges under the README logo.
 - Do not commit `.DS_Store`, `dist`, `.output`, or `.nuxt`.

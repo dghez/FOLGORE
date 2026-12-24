@@ -10,5 +10,5 @@ onMounted(async() => {
 </script>
 
 <template>
-  <div ref=el class="fixed inset-0 bg-black z-100"/>
+  <div ref=el class="fixed inset-0 bg-blue z-100"/>
 </template>

@@ -1,18 +1,39 @@
-@import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500&display=swap');
 
 /*
  Add the font, then create the variables in the variables.css file and uin theme in tailwind.css
 */
 
 @font-face {
-  font-family: "Fiero";
-  src: url("/fonts/fiero-regular.woff2") format("woff2"),
-    url("/fonts/fiero-regular.woff") format("woff");
+  font-family: "Folgore Saetta";
+  src: url("/fonts/saetta.woff2") format("woff2"),
+    url("/fonts/saetta.woff") format("woff");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
-} */
+}
 
+/* Saetta: capitals only, a single weight. Lowercase text shows as capitals */
 .f-h1 {
-  font-size: 10rem;
+  font-family: var(--font-display);
+  font-size: 4.8rem;
+  font-kerning: normal;
+  line-height: 1.1;
+}
+
+.f-h2 {
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-kerning: normal;
+  line-height: 1.1;
+}
+
+@variant sm {
+  .f-h1 {
+    font-size: 10rem;
+  }
+
+  .f-h2 {
+    font-size: 6rem;
+  }
 }

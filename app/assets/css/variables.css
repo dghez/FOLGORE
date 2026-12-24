@@ -5,13 +5,14 @@
   --gridGutter: 2rem;
   --bodyFontSize: 1.2rem;
 
-  --font-main: "Azeret Mono", monospace;
+  --font-main: "Kanit", sans-serif;
+  --font-display: "Folgore Saetta", sans-serif;
 }
 
 @variant sm {
   :root {
     --size: 1500;
-    --containerPadding: 4rem;
+    --containerPadding: 5rem;
     --gridGutter: 2rem;
     --bodyFontSize: 1.4rem;
   }
