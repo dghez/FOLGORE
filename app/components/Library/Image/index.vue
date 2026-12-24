@@ -2,10 +2,10 @@
     <figure>
         <slot/>
         <img
-            ref="image"
+            ref="imageRef"
             :src="src"
             :alt="alt"
-            :class="loaded ? 'transition-opacity duration-500 ease-out opacity-100' : 'opacity-0'"
+            :class="isLoaded ? 'transition-opacity duration-500 ease-out opacity-100' : 'opacity-0'"
             :loading="eager ? 'eager' : 'lazy'"
             draggable="false"
             decoding="async"
@@ -29,17 +29,17 @@ const props = defineProps({
     }
 })
 
-const image = ref(null)
-const loaded = ref(false)
+const imageRef = ref(null)
+const isLoaded = ref(false)
 
 onMounted(async() => {
     await nextTick()
 
-    if (image.value) {
-        if (image.value.complete) {
-            loaded.value = true
+    if (imageRef.value) {
+        if (imageRef.value.complete) {
+            isLoaded.value = true
         } else {
-            image.value.onload = () => loaded.value = true
+            imageRef.value.onload = () => isLoaded.value = true
         }
     }
 })

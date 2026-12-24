@@ -74,6 +74,7 @@ Task playbooks live in [`docs/skills/`](docs/skills/) — one markdown file per 
 | [new-page](docs/skills/app/new-page.md) | New route / `app/pages/*.vue` / SEO |
 | [new-component](docs/skills/app/new-component.md) | New Vue component / Library vs feature |
 | [new-store](docs/skills/app/new-store.md) | Pinia store + dual store registration |
+| [naming](docs/skills/app/naming.md) | Naming a file, component, `ref` or store |
 | [event-bus](docs/skills/app/event-bus.md) | `EVENTS`, `PRIORITY`, `useEvent` |
 
 **`motion/`** — animation, scroll, transitions

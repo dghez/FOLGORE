@@ -45,7 +45,7 @@ Named sizes (`max-w-md`, `rounded-lg`, `text-sm`) are made for a 16px root and c
 
 No hex values in templates or components: add the variable first.
 
-**Spacing, margins and sizes are not variables.** Write them inline with Tailwind (`mb-60`, `w-255`), even when a number repeats. The exceptions are the layout ones that change with the breakpoint, already there: `--containerPadding` and `--gridGutter` (`gap-y-(--gridGutter)`).
+**Spacing, margins and sizes are not variables.** Write them inline with Tailwind (`mb-60`, `w-255`), even when a number repeats. The exceptions are the layout ones that change with the breakpoint, already there: `--container-padding` and `--grid-gutter` (`gap-y-(--grid-gutter)`).
 
 ## Where a style goes
 
@@ -90,7 +90,7 @@ Mobile first, then the variant: `mb-40 sm:mb-60`.
 
 From `main.css`:
 
-- `.site-max`: full width with the side padding (`--containerPadding`). It's the page container.
+- `.site-max`: full width with the side padding (`--container-padding`). It's the page container.
 - `.main-grid`: 6 columns on mobile, 12 from `sm`. Children span both: `col-span-6 sm:col-span-4`.
 
 `app/layouts/default.vue` sets `--vh` on `APP_RESIZE`: a full height is `h-[calc(100*var(--vh))]`, not `h-screen`.

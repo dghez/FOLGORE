@@ -8,6 +8,5 @@ Things found while working on a project, to bring back into the starter. Add a l
 - [x] Page transitions: update AGENTS.md and the page-transitions skill (ref AGORA)
 - [ ] KEEMERA: add skills / agents docs on how to implement it
 - [ ] Scroll: migrate from Lenis to [@alpacka/scroll](https://www.npmjs.com/package/@alpacka/scroll)
-- [ ] Design system: add a markdown design system doc
-- [ ] Naming: define and document some naming conventions
+- [x] Naming: define and document some naming conventions
 - [x] Tailwind: extend the `css-scale` skill with how we use Tailwind and why we prefer it over custom CSS (one Tailwind / CSS skill, maybe rename it)

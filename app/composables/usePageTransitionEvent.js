@@ -1,7 +1,7 @@
 import { onMounted, onUnmounted } from 'vue'
 import events, { EVENTS, PRIORITY } from '@js/events'
 
-export const usePageTransitionEvent = (event, cb, priority = PRIORITY.INSTANT) => {
+export const usePageTransitionEvent = (event, cb, priority = PRIORITY.instant) => {
     const route = useRoute()
 
     const enterEvents = [EVENTS.PAGE_TRANSITION_ENTER_START, EVENTS.PAGE_TRANSITION_ENTER_END]

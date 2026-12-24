@@ -29,7 +29,7 @@ PRIORITY.mid     // 20
 PRIORITY.low     // 30
 ```
 
-Lower number runs first. **Use lowercase keys** (`PRIORITY.instant`). `PRIORITY.INSTANT` is `undefined` (composables currently default to that; Emitter falls back to `0`). Prefer passing an explicit lowercase key.
+Lower number runs first, and `instant` is the default. **Use lowercase keys**: `PRIORITY.HIGH` is `undefined`, so the listener silently runs as `instant`.
 
 ## Vue: use composables
 

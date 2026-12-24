@@ -63,3 +63,4 @@ defineProps({
 
 - [tailwind](../styling/tailwind.md) — classes, scoped styles, grid
 - [new-page](new-page.md) — pages that consume components
+- [naming](naming.md) — files, refs, stores

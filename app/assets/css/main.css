@@ -42,7 +42,7 @@ body {
 }
 
 body {
-    font-size: var(--bodyFontSize);
+    font-size: var(--body-font-size);
     font-optical-sizing: auto;
     font-style: normal;
 }
@@ -56,8 +56,8 @@ canvas {
 }
 
 .site-max {
-    padding-left: var(--containerPadding);
-    padding-right: var(--containerPadding);
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
     margin-left: auto;
     margin-right: auto;
     width: 100%;
@@ -65,7 +65,7 @@ canvas {
 
 .main-grid {
     display: grid;
-    grid-column-gap: var(--gridGutter);
+    grid-column-gap: var(--grid-gutter);
     grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 

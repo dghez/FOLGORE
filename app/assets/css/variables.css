@@ -1,9 +1,9 @@
 :root {
   /* COMP */
   --size: 390;
-  --containerPadding: 2rem;
-  --gridGutter: 2rem;
-  --bodyFontSize: 1.2rem;
+  --container-padding: 2rem;
+  --grid-gutter: 2rem;
+  --body-font-size: 1.2rem;
 
   /* FONTS */
   --font-main: "Azeret Mono", monospace;
@@ -18,14 +18,14 @@
 @variant sm {
   :root {
     --size: 1500;
-    --containerPadding: 4rem;
-    --gridGutter: 2rem;
-    --bodyFontSize: 1.4rem;
+    --container-padding: 4rem;
+    --grid-gutter: 2rem;
+    --body-font-size: 1.4rem;
   }
 }
 
 @variant 3xl {
   :root {
-    --bodyFontSize: 1rem;
+    --body-font-size: 1rem;
   }
 }

@@ -6,6 +6,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Added
 
+- `naming` skill: files, components, refs and stores
 - `BACKLOG.md`, versioning section in the README, this changelog
 - `useSeo`: `og:url`, `twitter:site`, share image width and height
 - Site-wide default meta tags (title, description, share image, Twitter card, theme color) in `nuxt.config.ts`
@@ -21,6 +22,8 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 - Page transitions: the old page is removed when the enter ends (`PAGE_TRANSITION_LEAVE_END` now fires there), so the two can overlap
 - `css-scale` skill is now `tailwind`: why and how we use Tailwind, where values and styles go, classes that fail silently, GSAP
 - Skill examples target elements with `data-js`, not with classes
+- CSS variables in kebab-case: `--container-padding`, `--grid-gutter`, `--body-font-size`
+- Element refs end in `Ref`, booleans start with `is` (`LibraryImage`, `LibraryIntro`)
 - Colors are declared in `variables.css`, `tailwind.css` only maps them
 - `docs/skills/` playbooks grouped by area: `app/`, `motion/`, `styling/`
 - README header (logo that follows the GitHub light/dark theme, tagline, badges) and intro line
@@ -32,6 +35,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Fixed
 
+- `useEvent` and `usePageTransitionEvent` default to `PRIORITY.instant`; the uppercase key they used didn't exist
 - Classes Tailwind doesn't know replaced: `l-0 t-0` with `left-0 top-0` in the Header, `bg-purple` with `bg-debug` in `LibraryJesperMedia`
 - `--ease-DEFAULT` removed from `tailwind.css`, it had no effect
 - `.f-h1` works: a stray `*/` in `typography.css` made the build drop it. It is 6rem on mobile, 10rem from `sm`
