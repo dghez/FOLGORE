@@ -47,6 +47,10 @@ export default defineNuxtPlugin(() => {
                 get small() {
                     return small.value
                 },
+                // the ref itself, to watch it
+                get reactiveMouse() {
+                    return mouse
+                },
                 get mouse() {
                     return mouse.value
                 },

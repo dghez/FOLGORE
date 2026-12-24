@@ -31,7 +31,7 @@ Using a default Tailwind mental model (where `p-4` ≈ 16px) produces huge or ti
 
 `sm` is **650px** (not Tailwind’s 640). `$resize.small` is `max-width: 649px`.
 
-Useful variants: `max-sm`, `has-hover`, `landscape`, `portrait`, `portrait-large`.
+Useful variants: `max-sm`, `has-hover`, `has-not-hover`, `landscape`, `portrait`, `portrait-large`.
 
 ## Layout primitives (`main.css`)
 

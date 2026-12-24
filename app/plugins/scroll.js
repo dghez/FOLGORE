@@ -10,7 +10,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     const { $resize } = nuxtApp
 
     let lenis = undefined
-    let resize = undefined
     let tick = undefined
 
     const to = (target = 0, d = 1) => {
@@ -77,28 +76,24 @@ export default defineNuxtPlugin((nuxtApp) => {
             lenis.raf(time * 1000)
         }
 
-        // GSAP TICKER
-        gsap.ticker.add(tick)
+        // GSAP TICKER (prioritized: everything reading the scroll runs after Lenis)
+        gsap.ticker.add(tick, false, true)
 
         // SMOOTHING
         gsap.ticker.lagSmoothing(0)
+    }
 
-        resize = () => {
-            ScrollTrigger.refresh()
-            lenis.resize()
-        }
-
-        $resize.add(() => {
-            resize()
-        })
+    const resize = () => {
+        ScrollTrigger.refresh()
+        lenis.resize()
     }
 
     mount()
 
-    watch($resize.reactiveMouse, (value) => {
-        // lock the body only if there is a wrapper to scroll instead, or touch devices can't scroll at all
-        document.body.classList.toggle('overflow-hidden', !value && !!qs('[data-mobile-scroll]'))
+    // added once, outside mount: it always reads the current lenis, so a remount doesn't need a new callback
+    $resize.add(resize)
 
+    watch($resize.reactiveMouse, () => {
         unmount()
         mount()
 
@@ -109,8 +104,11 @@ export default defineNuxtPlugin((nuxtApp) => {
         provide: {
             scroll: {
                 to,
-                lenis,
                 resize,
+                // getter: lenis is recreated when the device switches between mouse and touch
+                get lenis() {
+                    return lenis
+                },
                 get y() {
                     return lenis.scroll
                 },

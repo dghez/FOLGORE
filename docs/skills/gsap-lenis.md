@@ -22,6 +22,12 @@ $scroll.y               // current Lenis scroll
 $scroll.lenis           // raw Lenis instance
 ```
 
+Always read `$scroll.lenis` when you need it, never keep a reference: the instance is recreated when the device switches between mouse and touch (`$resize.reactiveMouse`).
+
+### Touch wrapper (`app/app.vue`)
+
+Desktop scrolls the window. Touch devices scroll inside `[data-mobile-scroll]` (fixed, `overflow-y: auto`) with `html` and `body` locked in `main.css`, so `window.scrollY` stays `0`: read `$scroll.y`. ScrollTrigger's default `scroller` is set to match. On touch, content that grows does not resize `<html>`: call `$scroll.resize()` after it does.
+
 Lenis uses `autoResize: false` — resize goes through `$resize` / `APP_RESIZE` (already wired).
 
 ## Frame loop and scroll events
@@ -38,7 +44,7 @@ useEvent(EVENTS.APP_SCROLL, ({ y, target, lenis }) => {
 }, PRIORITY.mid)
 ```
 
-ScrollTrigger is already synced (`ScrollTrigger.update` on scroll; `refresh` + `lenis.resize` on resize). Do **not** add a second RAF to drive Lenis.
+ScrollTrigger is already synced (`ScrollTrigger.update` on scroll; `refresh` + `lenis.resize` on resize). Lenis is first on the GSAP ticker, so other ticker callbacks read the current frame's scroll. Do **not** add a second RAF to drive Lenis.
 
 ## Registered eases and effects (`app/plugins/gsap.js`)
 

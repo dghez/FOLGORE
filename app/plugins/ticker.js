@@ -3,9 +3,11 @@ import events, { EVENTS } from '@js/events'
 
 export default defineNuxtPlugin((nuxtApp) => {
     const { $scroll } = nuxtApp
-    const { lenis } = $scroll
 
     const tick = (time) => {
+        // read on every tick: lenis is recreated when the device switches between mouse and touch
+        const { lenis } = $scroll
+
         events.emit(EVENTS.APP_TICK, {
             y: lenis.scroll,
             time,

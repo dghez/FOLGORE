@@ -24,7 +24,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
     }
 
     const transitionType = useTransitionType()
-    const { $scroll } = useNuxtApp()
+    const { $scroll, $resize } = useNuxtApp()
 
     const t = {}
 
@@ -47,7 +47,8 @@ export default defineNuxtRouteMiddleware((to, from) => {
         const onComplete = () => {
             console.log(`%c PAGE:TRANSITION:ENTER [${from.name}=>${to.name}] :DONE  || TYPE: [${transitionType.value}]`, 'background: #8FFE09; color: #222222; padding: 10px 10px 10px 0px;')
             events.emit(EVENTS.PAGE_TRANSITION_ENTER_END, { to, from, el, tl: enterTl })
-            events.emit(EVENTS.APP_RESIZE)
+            // same payload as the resize plugin: listeners destructure it
+            events.emit(EVENTS.APP_RESIZE, { ww: $resize.ww, wh: $resize.wh, small: $resize.small })
             done()
 
             isTransitioning = false // ENABLE TRANSITIONS

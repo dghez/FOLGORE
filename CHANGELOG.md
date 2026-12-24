@@ -10,6 +10,10 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 - `useSeo`: `og:url`, `twitter:site`, share image width and height
 - Site-wide default meta tags (title, description, share image, Twitter card, theme color) in `nuxt.config.ts`
 - Placeholder `public/share.jpg` (1200x630)
+- Mobile scroll wrapper in `app.vue` (`[data-mobile-scroll]`): touch devices scroll inside it, desktop scrolls the window
+- `has-not-hover` CSS variant
+- `html` and `body` are locked in CSS on touch, from the first paint, when the wrapper is there
+- `$resize.reactiveMouse`, the `mouse` ref to watch
 
 ### Changed
 
@@ -25,6 +29,9 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 - Canonical URL no longer includes query params or hash
 - Charset is `utf-8` instead of `utf-16`
 - Touch devices can scroll pages without a `[data-mobile-scroll]` wrapper
+- Lenis is recreated when the device switches between mouse and touch; `$scroll.lenis` and `APP_TICK` always use the current instance, and the resize callback is added only once
+- Lenis runs first on the GSAP ticker, so code that reads the scroll is not a frame behind
+- `APP_RESIZE` emitted at the end of a page transition carries its payload (`ww`, `wh`, `small`)
 
 
 ## [0.1.0] - 2026-12-20
