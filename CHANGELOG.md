@@ -32,6 +32,8 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Fixed
 
+- Classes Tailwind doesn't know replaced: `l-0 t-0` with `left-0 top-0` in the Header, `bg-purple` with `bg-debug` in `LibraryJesperMedia`
+- `--ease-DEFAULT` removed from `tailwind.css`, it had no effect
 - `.f-h1` works: a stray `*/` in `typography.css` made the build drop it. It is 6rem on mobile, 10rem from `sm`
 - `position: fixed` elements inside a page (`data-js="prevent-sticky-jump"`) no longer jump when the page leaves, and stay fixed to the viewport after it enters
 - `globals`, imported by `eslint.config.js`, is a direct dependency

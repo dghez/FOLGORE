@@ -3,7 +3,7 @@
 <template>
 	<figure v-if="item" :class="classes">
 		<div v-if="aspect && !outer" class="aspect-modern w-full" :style="`--aspect: ${ratio};`"/>
-		<div v-if="background && !showVid" class="absolute inset-0 bg-purple"/>
+		<div v-if="background && !showVid" class="absolute inset-0 bg-debug"/>
 
         <video v-if="showVid" v-observe-vid :src="vid.mp4high || vid.mp4medium || vid.mp4low" muted loop playsinline class="z-2"/>
 
