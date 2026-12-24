@@ -10,3 +10,4 @@ Things found while working on a project, to bring back into the starter. Add a l
 - [ ] Scroll: migrate from Lenis to [@alpacka/scroll](https://www.npmjs.com/package/@alpacka/scroll)
 - [ ] Design system: add a markdown design system doc
 - [ ] Naming: define and document some naming conventions
+- [ ] Tailwind: extend the `css-scale` skill with how we use Tailwind and why we prefer it over custom CSS (one Tailwind / CSS skill, maybe rename it)
