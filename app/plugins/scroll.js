@@ -96,8 +96,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     mount()
 
     watch($resize.reactiveMouse, (value) => {
-        if (!value) { document.body.classList.add('overflow-hidden') }
-        else { document.body.classList.remove('overflow-hidden') }
+        // lock the body only if there is a wrapper to scroll instead, or touch devices can't scroll at all
+        document.body.classList.toggle('overflow-hidden', !value && !!qs('[data-mobile-scroll]'))
 
         unmount()
         mount()

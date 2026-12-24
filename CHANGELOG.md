@@ -21,6 +21,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 - Canonical URL no longer includes query params or hash
 - Charset is `utf-8` instead of `utf-16`
+- Touch devices can scroll pages without a `[data-mobile-scroll]` wrapper
 
 
 ## [0.1.0] - 2026-12-20
