@@ -4,7 +4,7 @@ Things found while working on a project, to bring back into the starter. Add a l
 
 - [x] useSeo: bring the updated version from AGORA
 - [x] Scroll: fix scroll (ref AGORA / VALENTINO)
-- [ ] Scroll: on touch, refresh ScrollTrigger when the content grows (observe `[data-mobile-scroll-content]`, `<html>` no longer resizes)
+- [x] Scroll: on touch, refresh ScrollTrigger when the content grows (observe `[data-mobile-scroll-content]`, `<html>` no longer resizes)
 - [x] Page transitions: update AGENTS.md and the page-transitions skill (ref AGORA)
 - [ ] KEEMERA: add skills / agents docs on how to implement it
 - [ ] Scroll: migrate from Lenis to [@alpacka/scroll](https://www.npmjs.com/package/@alpacka/scroll)

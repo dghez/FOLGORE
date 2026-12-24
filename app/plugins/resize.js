@@ -1,5 +1,6 @@
 import debounce from 'lodash-es/debounce'
 import events, { EVENTS } from '@js/events'
+import { qs } from '@js/utils/common'
 
 export default defineNuxtPlugin(() => {
     const cbs = new Set()
@@ -25,6 +26,10 @@ export default defineNuxtPlugin(() => {
 
     o.value = new ResizeObserver(resize)
     o.value.observe(document.documentElement)
+
+    // on touch the content grows inside the scroll wrapper (app.vue) and <html> keeps its size
+    const content = qs('[data-mobile-scroll-content]')
+    if (content) o.value.observe(content)
 
     resize()
 

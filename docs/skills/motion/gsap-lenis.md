@@ -26,7 +26,7 @@ Always read `$scroll.lenis` when you need it, never keep a reference: the instan
 
 ### Touch wrapper (`app/app.vue`)
 
-Desktop scrolls the window. Touch devices scroll inside `[data-mobile-scroll]` (fixed, `overflow-y: auto`) with `html` and `body` locked in `main.css`, so `window.scrollY` stays `0`: read `$scroll.y`. ScrollTrigger's default `scroller` is set to match. On touch, content that grows does not resize `<html>`: call `$scroll.resize()` after it does.
+Desktop scrolls the window. Touch devices scroll inside `[data-mobile-scroll]` (fixed, `overflow-y: auto`) with `html` and `body` locked in `main.css`, so `window.scrollY` stays `0`: read `$scroll.y`. ScrollTrigger's default `scroller` is set to match. On touch, content that grows does not resize `<html>`: `$resize` also observes `[data-mobile-scroll-content]`, so the resize callbacks (ScrollTrigger refresh and `lenis.resize` included) and `APP_RESIZE` run then too.
 
 Lenis uses `autoResize: false` — resize goes through `$resize` / `APP_RESIZE` (already wired).
 

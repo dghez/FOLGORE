@@ -33,6 +33,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 - `globals`, imported by `eslint.config.js`, is a direct dependency
 - Canonical URL no longer includes query params or hash
 - Charset is `utf-8` instead of `utf-16`
+- On touch, `$resize` also runs when the content changes size (`[data-mobile-scroll-content]` is observed): all the resize callbacks, ScrollTrigger refresh and Lenis included
 - Touch devices can scroll pages without a `[data-mobile-scroll]` wrapper
 - Lenis is recreated when the device switches between mouse and touch; `$scroll.lenis` and `APP_TICK` always use the current instance, and the resize callback is added only once
 - Lenis runs first on the GSAP ticker, so code that reads the scroll is not a frame behind
