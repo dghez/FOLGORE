@@ -1,14 +1,19 @@
 # FOLGORE - Nuxt4 Starter with Lenis / Tailwind
 
+![version](https://img.shields.io/badge/version-0.1.0-blue) ![updated](https://img.shields.io/badge/updated-2026--12--20-lightgrey)
+
 It is what it is. You may like it or not, i don't care. 
 This is still under development, subjected to changes.
 
 
 
-UPDATES TO DO:
+Things to add or fix next: [BACKLOG.md](BACKLOG.md)
 
-- useSeo (bring from AGORA)
-- scroll logic lenis / touch-deskrop scroll update test	90c4d33	Roberto Borghesi <dborghez@yahoo.it>	25 Aug 2026 at 14:55
+
+
+## Versioning
+
+Version lives in `package.json` and follows [SemVer](https://semver.org): minor for new pieces (plugin, composable, component), patch for fixes, major for breaking changes to how a project built on FOLGORE is wired. Every change goes under `Unreleased` in [CHANGELOG.md](CHANGELOG.md); on release, rename that section to the new version and date, bump `package.json`, update the version and updated badges under the title, and tag (`git tag v0.2.0`).
 
 
 

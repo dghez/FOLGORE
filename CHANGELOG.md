@@ -1,0 +1,31 @@
+# Changelog
+
+All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepachangelog.com), versions follow [SemVer](https://semver.org).
+
+## [Unreleased]
+
+### Added
+
+- `BACKLOG.md`, versioning section in the README, this changelog
+
+
+
+## [0.1.0] - 2026-12-20
+
+First versioned release: everything built so far.
+
+### Added
+
+- Nuxt 4 setup with Tailwind 4, ESLint, fluid rem scale and `--vh` calculations
+- Plugins: `scroll` (Lenis + ScrollTrigger), `resize`, `ticker`, `device`, `disableScrollRestoration`, `debug`, `gsap` (eases and effects)
+- Event bus with `EVENTS` map and `PRIORITY`, `useEvent`
+- Page transitions middleware, `useTransitionType`, `usePageTransitionEvent`, popstate blocking
+- `useSeo` and sitemap
+- Pinia store with `useStaticStore` / `useReactiveStore`, `isDebug`, `isFirstLoad` set by the transition middleware
+- `<LibraryImage />`, `<LibraryIntro />`
+- YAML imports
+- Font-face example
+- `AGENTS.md` and `docs/skills/` playbooks
+
+[Unreleased]: https://github.com/dghez/FOLGORE/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/dghez/FOLGORE/releases/tag/v0.1.0
