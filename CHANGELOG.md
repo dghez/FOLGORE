@@ -17,6 +17,8 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Changed
 
+- Page transitions: one file per transition in `app/middleware/transitions/`, chosen with `useTransitionType()`; the middleware keeps only the lifecycle
+- Page transitions: the old page is removed when the enter ends (`PAGE_TRANSITION_LEAVE_END` now fires there), so the two can overlap
 - `docs/skills/` playbooks grouped by area: `app/`, `motion/`, `styling/`
 - README header (logo that follows the GitHub light/dark theme, tagline, badges) and intro line
 - `pnpm dev` runs with `--host`, to open the site from a phone on the same network
@@ -27,6 +29,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Fixed
 
+- `position: fixed` elements inside a page (`data-js="prevent-sticky-jump"`) no longer jump when the page leaves, and stay fixed to the viewport after it enters
 - `globals`, imported by `eslint.config.js`, is a direct dependency
 - Canonical URL no longer includes query params or hash
 - Charset is `utf-8` instead of `utf-16`

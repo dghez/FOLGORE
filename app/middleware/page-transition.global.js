@@ -1,8 +1,20 @@
 import { gsap } from 'gsap/all'
 import events, { EVENTS } from '@js/events'
+import { qsa } from '@js/utils/common'
 
-let leaveTl, enterTl, y
+import defaultTransition from './transitions/default'
+
+let leaveTl, enterTl, leaveCb
 let isTransitioning = false
+
+// One file per transition (./transitions/*.js, animations only), this file keeps the lifecycle.
+// The key is the value of useTransitionType(), anything not listed runs the default one.
+const transitions = {
+    page: defaultTransition,
+}
+
+// to choose by layout or route instead of by type, add the rule here (e.g. to.meta.layout === from.meta.layout)
+const pickTransition = (to, from, type) => transitions[type] ?? defaultTransition
 
 /**
  * If you need page events, use usePageTransitionEvent
@@ -25,6 +37,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
 
     const transitionType = useTransitionType()
     const { $scroll, $resize } = useNuxtApp()
+    const transition = pickTransition(to, from, transitionType.value)
 
     const t = {}
 
@@ -39,6 +52,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
         // SAME LOGIC IN onBeforeMount on layout
         el.classList.add(`page--${to.name}`)
         el.classList.add(`page--enter`)
+        transition.beforeEnter(el)
     }
 
     t.onEnter = async(el, done) => {
@@ -46,24 +60,26 @@ export default defineNuxtRouteMiddleware((to, from) => {
 
         const onComplete = () => {
             console.log(`%c PAGE:TRANSITION:ENTER [${from.name}=>${to.name}] :DONE  || TYPE: [${transitionType.value}]`, 'background: #8FFE09; color: #222222; padding: 10px 10px 10px 0px;')
+
+            // the old page goes first, so whoever measures below doesn't find it
+            leaveCb?.()
+            leaveCb = null
+
             events.emit(EVENTS.PAGE_TRANSITION_ENTER_END, { to, from, el, tl: enterTl })
             // same payload as the resize plugin: listeners destructure it
             events.emit(EVENTS.APP_RESIZE, { ww: $resize.ww, wh: $resize.wh, small: $resize.small })
             done()
 
-            isTransitioning = false // ENABLE TRANSITIONS
             $scroll.resize()
             $scroll.lenis.start()
+
+            isTransitioning = false // ENABLE TRANSITIONS
         }
 
-        gsap.set(el, { autoAlpha: 0.01, y: 50 })
-
         enterTl?.kill()
-        enterTl = gsap.timeline({ delay: 0.45 })
-
-        enterTl
-            .to(el, { duration: 0.35, autoAlpha: 1, y: 0, ease: 'power1.out' })
-            .call(onComplete)
+        enterTl = gsap.timeline()
+            .add(transition.enter(el))
+            .call(onComplete) // at the real end of the transition's animation
 
         // EMIT EVENT WITH TL HOOK
         await nextTick() // wait until is mounted or it won't listen the event
@@ -71,14 +87,21 @@ export default defineNuxtRouteMiddleware((to, from) => {
     }
 
     /** LEAVE */
+    // synchronous on purpose: stop, read and reset the scroll before Vue lays out the new page,
+    // or y / scrollTo(0) act on a scroll that already moved (new page shows at the old offset)
     t.onBeforeLeave = (el) => {
         isTransitioning = true // BLOCK TRANSITIONS
         $scroll.lenis.stop()
 
-        y = $scroll.y
-
+        const y = $scroll.y
         $scroll.lenis.scrollTo(0, { immediate: true, force: true })
+
+        // the transform below makes fixed children relative to the page: push them back where they were
+        const fixedEls = qsa('[data-js="prevent-sticky-jump"]', el).filter((fixedEl) => gsap.getProperty(fixedEl, 'position') === 'fixed')
+        fixedEls.forEach((fixedEl) => { gsap.set(fixedEl, { y }) })
+
         gsap.set(el, { position: 'absolute', top: 0, left: 0, y: -y })
+        transition.beforeLeave?.(el) // optional, after the positioning so it finds the page in its final place
     }
 
     t.onLeave = async(el, done) => {
@@ -90,11 +113,9 @@ export default defineNuxtRouteMiddleware((to, from) => {
         }
 
         leaveTl?.kill()
-        leaveTl = gsap.timeline({ delay: 0.1 })
-
-        leaveTl
-            .to(el, { duration: 0.35, autoAlpha: 0, y: '-=50', ease: 'power1.in' })
-            .call(onComplete, false)
+        leaveTl = gsap.timeline()
+            .add(transition.leave(el))
+        leaveCb = onComplete // called by the enter's onComplete: the old page stays until the new one is in
 
         // EMIT EVENT WITH TL HOOK
         await nextTick()

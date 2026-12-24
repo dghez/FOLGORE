@@ -11,7 +11,7 @@ Adds a FOLGORE Nuxt page with `site-max` layout, `useSeo`, `LibraryImage`, and `
 3. Call `useSeo` in `<script setup>`.
 4. Static images: `<LibraryImage src="..." />`. Do not use `NuxtImg`.
 5. Link with `<NuxtLink>` from `app/components/Header/index.vue` (or the page). Global transition middleware already runs.
-6. Page-specific enter/leave motion → follow [page-transitions](../motion/page-transitions.md). Do **not** edit `app/middleware/page-transition.global.js` for one page’s tweens.
+6. The default transition already runs. A different one is a file in `app/middleware/transitions/`; small page extras use `usePageTransitionEvent`. See [page-transitions](../motion/page-transitions.md).
 7. First visit has **no** enter transition. First-paint motion belongs in `onMounted` (or Intro), not `PAGE_TRANSITION_ENTER_START`.
 
 ## useSeo

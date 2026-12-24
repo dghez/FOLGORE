@@ -48,7 +48,9 @@ In components, do not call `events.on/off` directly; use the composables below s
 
 ### Page transitions (`app/middleware/page-transition.global.js`)
 
-All transitions are defined in this global middleware using GSAP timelines. It emits `PAGE_TRANSITION_{ENTER,LEAVE}_{START,END}` on the event bus with the timeline attached (`{ to, from, el, tl }`), so pages hook into transitions via `usePageTransitionEvent` and add tweens to `tl` rather than editing the middleware. Navigation is blocked (`abortNavigation`) while a transition is in flight.
+The middleware owns the lifecycle (scroll reset, events, `done` callbacks, navigation lock) and picks the animation from `app/middleware/transitions/`, one file per transition, by the value of `useTransitionType()` (`default.js` when nothing matches). Those files hold animations only: `beforeEnter(el)` sets the entering page's initial state, the optional `beforeLeave(el)` the leaving one's, `leave(el)` / `enter(el)` return GSAP timelines. A new transition is a new file there, not tweens in the middleware, a layout or a page.
+
+The middleware emits `PAGE_TRANSITION_{ENTER,LEAVE}_{START,END}` on the event bus with the timeline attached (`{ to, from, el, tl }`). Use them, via `usePageTransitionEvent`, only for fine-tuning a page or for things that happen inside small components. Navigation is blocked (`abortNavigation`) until the enter timeline ends.
 
 The middleware also ends the first load: the main store's `isFirstLoad` is `true` on a cold load and set to `false` (never back) on the first real navigation, before the new page is created. Pages read it once at setup with `const { isFirstLoad } = useStaticStore('main')` to tell a cold load from a navigation (enter events don't fire on a cold load).
 
@@ -78,7 +80,7 @@ Task playbooks live in [`docs/skills/`](docs/skills/) — one markdown file per 
 
 | Skill | When |
 |-------|------|
-| [page-transitions](docs/skills/motion/page-transitions.md) | Enter/leave GSAP / `usePageTransitionEvent` |
+| [page-transitions](docs/skills/motion/page-transitions.md) | New or changed page transition / `useTransitionType` / `usePageTransitionEvent` |
 | [gsap-lenis](docs/skills/motion/gsap-lenis.md) | GSAP, Lenis, `$scroll`, ScrollTrigger, ticker |
 
 **`styling/`** — CSS, layout, typography
