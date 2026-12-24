@@ -14,12 +14,14 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 ### Changed
 
 - README header (logo that follows the GitHub light/dark theme, tagline, badges) and intro line
+- pnpm instead of npm (`pnpm-lock.yaml`, `pnpm-workspace.yaml`), Node 22.24.0 in `.nvmrc`
 - Site identity lives only in the `useSeo.js` constants, imported by `nuxt.config.ts`
 - `useSeo` only sets the tags a page overrides; titles read `WEBSITE NAME - Page`
 - `useSeo` tags use `key` instead of `hid`
 
 ### Fixed
 
+- `globals`, imported by `eslint.config.js`, is a direct dependency
 - Canonical URL no longer includes query params or hash
 - Charset is `utf-8` instead of `utf-16`
 - Touch devices can scroll pages without a `[data-mobile-scroll]` wrapper
