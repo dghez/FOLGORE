@@ -41,7 +41,7 @@ In components, do not call `events.on/off` directly; use the composables below s
 
 - `useEvent(event, cb, priority)` — bind/unbind an event bus listener over the component lifecycle
 - `usePageTransitionEvent(event, cb)` — like `useEvent` but scoped to the current route (fires only when the transition involves this page)
-- `useSeo({ title, description, image })` — per-page meta tags; base values are constants at the top of `app/composables/useSeo.js`
+- `useSeo({ title, description, image, imageWidth, imageHeight })` — per-page meta tags. Site-wide defaults are set in `app.head` in `nuxt.config.ts`; `useSeo` only overrides what the page passes, plus canonical and `og:url`
 - `useStaticStore(id)` / `useReactiveStore(id)` — Pinia access; static returns the raw store (destructure actions), reactive returns `storeToRefs` (destructure state). New stores must be registered in the `stores` map inside both composables. Call them at the top of `<script setup>` (or the plugin/composable body), before any other logic, so store bindings are defined once and available to everything below.
 - `useTransitionType()` — shared state that selects which transition the middleware runs
 
@@ -53,7 +53,7 @@ The middleware also ends the first load: the main store's `isFirstLoad` is `true
 
 ## Conventions and gotchas
 
-- Site identity (URL, name) is configured in the `site` key of `nuxt.config.ts` and duplicated in `useSeo.js` constants — a new project must update both.
+- Site identity (URL, name, description, share image, theme color, Twitter handle) lives only in the constants at the top of `app/composables/useSeo.js`; `nuxt.config.ts` imports them. A new project updates them there and replaces the placeholder `public/share.jpg` (1200x630).
 - Global CSS lives in `app/assets/css/` (`main.css` imports `typography.css`, `variables.css`, `tailwind.css`). The root font size is fluid (based on `--size` in `variables.css`), so `rem` values scale with the viewport — prefer `rem` over `px`.
 - Layout primitives: `.site-max` (padded container) and `.main-grid` (6-col mobile / 12-col desktop grid) from `main.css`.
 - `<LibraryImage />` for static images (lazy load + fade-in), `<LibraryJesperMedia />` for CMS media objects (responsive image/video, not ready for use).

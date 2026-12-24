@@ -1,51 +1,68 @@
-const BASE_URL = "https://website.com"
-const DESCRIPTION = 'Description for website'
-const IMAGE = BASE_URL + '/share.jpg'
-const BASE_TITLE_TEMPLATE = 'WEBSITE NAME'
+export const BASE_URL = "https://website.com"
+export const DESCRIPTION = 'Description for website'
+export const SHARE_IMAGE = BASE_URL + '/share.jpg'
+export const SHARE_IMAGE_WIDTH = 1200
+export const SHARE_IMAGE_HEIGHT = 630
+export const BASE_TITLE_TEMPLATE = 'WEBSITE NAME'
+export const MAIN_COLOR = '#000000'
+export const TWITTER_HANDLE = '@dghez_'
 
 export const useSeo = (
-    { title = '', description = '', image = null } = {}, // ? seo
+    { title = undefined, description = undefined, image = SHARE_IMAGE, imageWidth = SHARE_IMAGE_WIDTH, imageHeight = SHARE_IMAGE_HEIGHT } = {}, // ? seo
     pageTitle = '',
     slug = undefined
 ) => {
 
     const route = useRoute()
-    const finalSlug = slug || route.fullPath
+    const finalSlug = slug || route.path // no query params or hash in canonical / og:url
+    const finalUrl = `${BASE_URL}${finalSlug}`
+    const finalTitle = (title || pageTitle)
+        ? `${BASE_TITLE_TEMPLATE} - ${title || pageTitle}`
+        : BASE_TITLE_TEMPLATE
 
-    // METE
+    // META
     const descriptions = [
-        { name: 'description', hid: 'description', content: description || DESCRIPTION },
-        { property: 'og:description', hid: 'og_description', content: description || DESCRIPTION },
-        { property: 'og:image:alt', hid: 'og_image_alt', content: description || DESCRIPTION },
-        { name: 'twitter:description', hid: 'twitter_description', content: description || DESCRIPTION },
-        { name: 'twitter:image:alt', hid: 'twitter_image_alt', content: description || DESCRIPTION },
+        { name: 'description', key: 'description', content: description || DESCRIPTION },
+        { property: 'og:description', key: 'og_description', content: description || DESCRIPTION },
+        { property: 'og:image:alt', key: 'og_image_alt', content: description || DESCRIPTION },
+        { name: 'twitter:description', key: 'twitter_description', content: description || DESCRIPTION },
+        { name: 'twitter:image:alt', key: 'twitter_image_alt', content: description || DESCRIPTION },
     ]
 
     // IMAGES
     const images = [
-        { property: 'og:image', hid: 'og_image', content: image || IMAGE },
-        { property: 'og:image:secure_url', hid: 'og_image_secure', content: image || IMAGE },
-        { name: 'twitter:image:src', hid: 'twitter_image', content: image || IMAGE },
-        { name: 'twitter:image', content: image || IMAGE },
+        { property: 'og:image', key: 'og_image', content: image || SHARE_IMAGE },
+        { property: 'og:image:secure_url', key: 'og_image_secure', content: image || SHARE_IMAGE },
+        { property: 'og:image:width', key: 'og_image_width', content: String(imageWidth) },
+        { property: 'og:image:height', key: 'og_image_height', content: String(imageHeight) },
+        { name: 'twitter:image:src', key: 'twitter_image', content: image || SHARE_IMAGE },
+        { name: 'twitter:image', key: 'twitter_image_src', content: image || SHARE_IMAGE },
     ]
 
     // TITLES
     const titles = [
-        { name: 'keywords', content: `${BASE_TITLE_TEMPLATE} ${title || pageTitle}` },
-        { property: 'og:title', hid: 'og_title', content: `${BASE_TITLE_TEMPLATE} ${title || pageTitle}` },
-        { name: 'twitter:title', hid: 'twitter_title', content: `${BASE_TITLE_TEMPLATE} ${title || pageTitle}` },
+        { name: 'keywords', key: 'keywords', content: finalTitle },
+        { property: 'og:title', key: 'og_title', content: finalTitle },
+        { name: 'twitter:title', key: 'twitter_title', content: finalTitle },
+    ]
+
+    // URL & SITE ATTRIBUTION (always present, not tied to title/description/image overrides)
+    const urlAndSite = [
+        { property: 'og:url', key: 'og_url', content: finalUrl },
+        { name: 'twitter:site', key: 'twitter_site', content: TWITTER_HANDLE },
     ]
 
     // HEAD
     useHead({
-        title: `${BASE_TITLE_TEMPLATE} ${title || pageTitle}`,
+        title: finalTitle,
         meta: [
+            ...urlAndSite,
             ...(title || pageTitle ? titles : []),
-            ...(description || DESCRIPTION ? descriptions : []),
-            ...(image || IMAGE ? images : []),
+            ...(description ? descriptions : []),
+            ...(image !== SHARE_IMAGE ? images : []),
         ],
         link: [
-            { rel: 'canonical', href: `${BASE_URL}${finalSlug}` },
+            { rel: 'canonical', href: finalUrl },
         ],
     })
 }

@@ -7,7 +7,20 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 ### Added
 
 - `BACKLOG.md`, versioning section in the README, this changelog
+- `useSeo`: `og:url`, `twitter:site`, share image width and height
+- Site-wide default meta tags (title, description, share image, Twitter card, theme color) in `nuxt.config.ts`
+- Placeholder `public/share.jpg` (1200x630)
 
+### Changed
+
+- Site identity lives only in the `useSeo.js` constants, imported by `nuxt.config.ts`
+- `useSeo` only sets the tags a page overrides; titles read `WEBSITE NAME - Page`
+- `useSeo` tags use `key` instead of `hid`
+
+### Fixed
+
+- Canonical URL no longer includes query params or hash
+- Charset is `utf-8` instead of `utf-16`
 
 
 ## [0.1.0] - 2026-12-20

@@ -1,6 +1,8 @@
 import tailwindcss from "@tailwindcss/vite"
 import ViteYaml from '@modyfi/vite-plugin-yaml'
 
+import { BASE_URL, DESCRIPTION, SHARE_IMAGE, SHARE_IMAGE_WIDTH, SHARE_IMAGE_HEIGHT, BASE_TITLE_TEMPLATE, MAIN_COLOR } from './app/composables/useSeo'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
@@ -35,46 +37,37 @@ export default defineNuxtConfig({
 
     // SEO + use in pair with useSeo
     site: {
-        url: 'https://website.com',
-        name: 'WEBSITE NAME',
+        url: BASE_URL,
+        name: BASE_TITLE_TEMPLATE,
     },
 
     app: {
         head: {
-            charset: 'utf-16',
+            charset: 'utf-8',
             viewport: 'width=device-width, initial-scale=1',
-            // title: TITLE,
-            meta:  [
-                { charset: 'utf-8' },
-                { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+            title: BASE_TITLE_TEMPLATE,
+            meta: [
                 { name: 'format-detection', content: 'telephone=no' },
                 { name: 'robots', content: 'index, follow' },
-                // { name: 'description', content: DESCRIPTION },
+                { name: 'description', content: DESCRIPTION },
 
-                // { name: 'author', content: TITLE},
-                { name: 'robots', content: 'index, follow' },
-
-                // { name: 'twitter:creator', content: CREATOR },
-                // { name: 'twitter:url', content: URL },
-
-                // { property: 'og:title', content: TITLE},
-                // // { property: 'og:site_name', content: TITLE},
-                // { property: 'og:description', content: DESCRIPTION},
+                { property: 'og:title', content: BASE_TITLE_TEMPLATE },
+                { property: 'og:site_name', content: BASE_TITLE_TEMPLATE },
+                { property: 'og:description', content: DESCRIPTION },
                 { property: 'og:locale', content: 'en_gb' },
                 { property: 'og:type', content: 'website' },
-                // { property: 'og:url', content: URL},
 
-                // { property: 'og:image', content: `${URL}/share.jpg` },
-                // { property: 'og:image:secure_url', content: `${URL}/share.jpg` },
-                // { property: 'og:image:type', content: 'image/jpeg' },
-                // { property: 'og:image:width', content: '1200' },
-                // { property: 'og:image:height', content: '630' },
+                { property: 'og:image', content: SHARE_IMAGE },
+                { property: 'og:image:secure_url', content: SHARE_IMAGE },
+                { property: 'og:image:type', content: 'image/jpeg' },
+                { property: 'og:image:width', content: String(SHARE_IMAGE_WIDTH) },
+                { property: 'og:image:height', content: String(SHARE_IMAGE_HEIGHT) },
 
-                // { name: 'twitter:image', content: `${URL}/share.jpg` },
-                // { name: 'twitter:card', content: 'summary_large_image' },
+                { name: 'twitter:image', content: SHARE_IMAGE },
+                { name: 'twitter:card', content: 'summary_large_image' },
 
-                // { name: 'theme-color', content: MAIN_COLOR },
-                // { name: 'msapplication-TileColor', content: MAIN_COLOR },
+                { name: 'theme-color', content: MAIN_COLOR },
+                { name: 'msapplication-TileColor', content: MAIN_COLOR },
             ],
             htmlAttrs: {
                 lang: 'en'

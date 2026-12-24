@@ -23,9 +23,9 @@ useSeo(
 )
 ```
 
-Signature: `useSeo({ title, description, image }, pageTitle, slug)`.
+Signature: `useSeo({ title, description, image, imageWidth, imageHeight }, pageTitle, slug)`. Anything left out falls back to the site-wide defaults. `image` is an absolute URL; pass its size too if it isn't 1200x630.
 
-Site identity (`BASE_URL`, `BASE_TITLE_TEMPLATE` in `app/composables/useSeo.js` and `site` in `nuxt.config.ts`) is updated only when bootstrapping a real project — not per page.
+Site identity (the constants at the top of `app/composables/useSeo.js`, imported by `nuxt.config.ts`) and `public/share.jpg` are updated only when bootstrapping a real project — not per page.
 
 ## Skeleton
 
