@@ -87,7 +87,7 @@ Version lives in `package.json` and follows [SemVer](https://semver.org): minor 
 
 ## TIPS
 
-1. Apparently Tailwind4 is messing with Nuxt4 but everything is fixed if you run a `npm run generate` before starting. FOUC should be fixed in this way. (TBC, looks solved now).
+1. Apparently Tailwind4 is messing with Nuxt4 but everything is fixed if you run a `pnpm generate` before starting. FOUC should be fixed in this way. (TBC, looks solved now).
 
    
 
@@ -96,8 +96,7 @@ Version lives in `package.json` and follows [SemVer](https://semver.org): minor 
 Make sure to install dependencies:
 
 ```bash
-# npm
-npm install
+pnpm install
 ```
 
 ## Development Server
@@ -105,8 +104,7 @@ npm install
 Start the development server on `http://localhost:3000`:
 
 ```bash
-# npm
-npm run dev
+pnpm dev
 ```
 
 ## Production
@@ -114,16 +112,14 @@ npm run dev
 Build the application for production:
 
 ```bash
-# npm
-npm run generate
+pnpm generate
 
 ```
 
 Locally preview production build:
 
 ```bash
-# npm
-npm run preview
+pnpm preview
 
 ```
 

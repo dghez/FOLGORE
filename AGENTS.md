@@ -4,10 +4,11 @@ Nuxt 4 starter for creative/animation-heavy websites: Lenis smooth scroll, GSAP,
 
 ## Commands
 
-- `npm run dev` — dev server on http://localhost:3000
-- `npm run generate` — static production build (this is the deploy target, not `build`)
-- `npm run preview` — preview the generated output
+- `pnpm dev` — dev server on http://localhost:3000
+- `pnpm generate` — static production build (this is the deploy target, not `build`)
+- `pnpm preview` — preview the generated output
 - Node version is pinned in `.nvmrc`
+- Package manager is pnpm: `pnpm install`, `pnpm add`. Do not commit a `package-lock.json`. pnpm only exposes direct dependencies, so everything imported in the code must be in `package.json`
 
 ## Code style
 
