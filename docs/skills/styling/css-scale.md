@@ -46,5 +46,5 @@ Type helpers like `.f-h1` live in `app/assets/css/typography.css`.
 
 ## Related
 
-- [new-page](new-page.md) — pages using these classes
-- [new-component](new-component.md) — components using these classes
+- [new-page](../app/new-page.md) — pages using these classes
+- [new-component](../app/new-component.md) — components using these classes

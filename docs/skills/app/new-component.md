@@ -61,5 +61,5 @@ defineProps({
 
 ## Related
 
-- [css-scale](css-scale.md) — spacing / `text-*` / grid
+- [css-scale](../styling/css-scale.md) — spacing / `text-*` / grid
 - [new-page](new-page.md) — pages that consume components

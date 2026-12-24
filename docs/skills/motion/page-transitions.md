@@ -62,5 +62,5 @@ From `app/plugins/gsap.js` (also see [gsap-lenis](gsap-lenis.md)):
 ## Related
 
 - [gsap-lenis](gsap-lenis.md) — GSAP / Lenis / ScrollTrigger
-- [event-bus](event-bus.md) — event names / priority
-- [new-page](new-page.md) — new page wiring
+- [event-bus](../app/event-bus.md) — event names / priority
+- [new-page](../app/new-page.md) — new page wiring

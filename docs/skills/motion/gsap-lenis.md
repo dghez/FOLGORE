@@ -72,4 +72,4 @@ Never read `$scroll`, `$resize`, or `$device` during SSR/prerender. `useNuxtApp(
 ## Related
 
 - [page-transitions](page-transitions.md) — page enter/leave timelines
-- [event-bus](event-bus.md) — `useEvent` / `EVENTS`
+- [event-bus](../app/event-bus.md) — `useEvent` / `EVENTS`

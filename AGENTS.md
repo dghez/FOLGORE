@@ -63,14 +63,26 @@ The middleware also ends the first load: the main store's `isFirstLoad` is `true
 
 ## Skills (AI-agnostic)
 
-Task playbooks live in [`docs/skills/`](docs/skills/) — one markdown file per workflow. Read the matching skill before implementing that kind of change. Edit those files to update guidance; do not duplicate them elsewhere.
+Task playbooks live in [`docs/skills/`](docs/skills/) — one markdown file per workflow, grouped by area (`docs/skills/<area>/<skill>.md`). Read the matching skill before implementing that kind of change. Edit those files to update guidance; do not duplicate them elsewhere. A new skill goes in the area it fits (add an area only when none does) and gets a row below, or agents will not find it.
+
+**`app/`** — pages, components, stores, events
 
 | Skill | When |
 |-------|------|
-| [new-page](docs/skills/new-page.md) | New route / `app/pages/*.vue` / SEO |
-| [new-component](docs/skills/new-component.md) | New Vue component / Library vs feature |
-| [page-transitions](docs/skills/page-transitions.md) | Enter/leave GSAP / `usePageTransitionEvent` |
-| [gsap-lenis](docs/skills/gsap-lenis.md) | GSAP, Lenis, `$scroll`, ScrollTrigger, ticker |
-| [event-bus](docs/skills/event-bus.md) | `EVENTS`, `PRIORITY`, `useEvent` |
-| [css-scale](docs/skills/css-scale.md) | Rem scale, spacing, `text-*`, breakpoints, grid |
-| [new-store](docs/skills/new-store.md) | Pinia store + dual store registration |
+| [new-page](docs/skills/app/new-page.md) | New route / `app/pages/*.vue` / SEO |
+| [new-component](docs/skills/app/new-component.md) | New Vue component / Library vs feature |
+| [new-store](docs/skills/app/new-store.md) | Pinia store + dual store registration |
+| [event-bus](docs/skills/app/event-bus.md) | `EVENTS`, `PRIORITY`, `useEvent` |
+
+**`motion/`** — animation, scroll, transitions
+
+| Skill | When |
+|-------|------|
+| [page-transitions](docs/skills/motion/page-transitions.md) | Enter/leave GSAP / `usePageTransitionEvent` |
+| [gsap-lenis](docs/skills/motion/gsap-lenis.md) | GSAP, Lenis, `$scroll`, ScrollTrigger, ticker |
+
+**`styling/`** — CSS, layout, typography
+
+| Skill | When |
+|-------|------|
+| [css-scale](docs/skills/styling/css-scale.md) | Rem scale, spacing, `text-*`, breakpoints, grid |

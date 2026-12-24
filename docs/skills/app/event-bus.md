@@ -43,7 +43,7 @@ useEvent(EVENTS.APP_RESIZE, ({ ww, wh, small }) => {
 
 `useEvent` binds on mount and unbinds on unmount. Do **not** call `events.on` / `events.off` directly in SFCs.
 
-Page transition hooks → `usePageTransitionEvent` (see [page-transitions](page-transitions.md)).
+Page transition hooks → `usePageTransitionEvent` (see [page-transitions](../motion/page-transitions.md)).
 
 ## Plugins / plain JS
 
@@ -65,5 +65,5 @@ const off = events.on(EVENTS.APP_TICK, (payload) => { /* … */ }, PRIORITY.mid)
 
 ## Related
 
-- [gsap-lenis](gsap-lenis.md) — tick / scroll / GSAP
-- [page-transitions](page-transitions.md) — transition timelines
+- [gsap-lenis](../motion/gsap-lenis.md) — tick / scroll / GSAP
+- [page-transitions](../motion/page-transitions.md) — transition timelines

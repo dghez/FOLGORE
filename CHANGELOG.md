@@ -17,6 +17,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Changed
 
+- `docs/skills/` playbooks grouped by area: `app/`, `motion/`, `styling/`
 - README header (logo that follows the GitHub light/dark theme, tagline, badges) and intro line
 - `pnpm dev` runs with `--host`, to open the site from a phone on the same network
 - pnpm instead of npm (`pnpm-lock.yaml`, `pnpm-workspace.yaml`), Node 22.24.0 in `.nvmrc`
