@@ -61,5 +61,5 @@ defineProps({
 
 ## Related
 
-- [css-scale](../styling/css-scale.md) — spacing / `text-*` / grid
+- [tailwind](../styling/tailwind.md) — classes, scoped styles, grid
 - [new-page](new-page.md) — pages that consume components

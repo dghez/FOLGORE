@@ -19,6 +19,9 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 - Page transitions: one file per transition in `app/middleware/transitions/`, chosen with `useTransitionType()`; the middleware keeps only the lifecycle
 - Page transitions: the old page is removed when the enter ends (`PAGE_TRANSITION_LEAVE_END` now fires there), so the two can overlap
+- `css-scale` skill is now `tailwind`: why and how we use Tailwind, where values and styles go, classes that fail silently, GSAP
+- Skill examples target elements with `data-js`, not with classes
+- Colors are declared in `variables.css`, `tailwind.css` only maps them
 - `docs/skills/` playbooks grouped by area: `app/`, `motion/`, `styling/`
 - README header (logo that follows the GitHub light/dark theme, tagline, badges) and intro line
 - `pnpm dev` runs with `--host`, to open the site from a phone on the same network
@@ -29,6 +32,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Fixed
 
+- `.f-h1` works: a stray `*/` in `typography.css` made the build drop it. It is 6rem on mobile, 10rem from `sm`
 - `position: fixed` elements inside a page (`data-js="prevent-sticky-jump"`) no longer jump when the page leaves, and stay fixed to the viewport after it enters
 - `globals`, imported by `eslint.config.js`, is a direct dependency
 - Canonical URL no longer includes query params or hash

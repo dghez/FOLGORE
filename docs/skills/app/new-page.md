@@ -7,7 +7,7 @@ Adds a FOLGORE Nuxt page with `site-max` layout, `useSeo`, `LibraryImage`, and `
 ## Checklist
 
 1. Create `app/pages/<name>.vue` — plain JS, 4-space indent, no semicolons (see [AGENTS.md](../../../AGENTS.md)).
-2. Wrap content in `.site-max`. Use `.main-grid` when laying out columns. See [css-scale](../styling/css-scale.md) for spacing/`text-*` math.
+2. Wrap content in `.site-max`. Use `.main-grid` when laying out columns. See [tailwind](../styling/tailwind.md) for spacing and text styles.
 3. Call `useSeo` in `<script setup>`.
 4. Static images: `<LibraryImage src="..." />`. Do not use `NuxtImg`.
 5. Link with `<NuxtLink>` from `app/components/Header/index.vue` (or the page). Global transition middleware already runs.
@@ -48,6 +48,6 @@ useSeo(
 
 ## Related
 
-- [css-scale](../styling/css-scale.md) — layout / spacing
+- [tailwind](../styling/tailwind.md) — layout / spacing / text styles
 - [page-transitions](../motion/page-transitions.md) — enter/leave GSAP
 - [new-component](new-component.md) — new components

@@ -92,7 +92,7 @@ import { EVENTS } from '@js/events'
 
 // in a page or a component inside it: only when the transition involves this page
 usePageTransitionEvent(EVENTS.PAGE_TRANSITION_ENTER_START, ({ tl }) => {
-    tl.fadeUps('.my-lines', { stagger: 0.08 }, '-=0.2')
+    tl.fadeUps('[data-js="my-lines"]', { stagger: 0.08 }, '-=0.2')
 })
 
 // in something that lives outside the pages (header, menu): every transition

@@ -57,7 +57,7 @@ The middleware also ends the first load: the main store's `isFirstLoad` is `true
 ## Conventions and gotchas
 
 - Site identity (URL, name, description, share image, theme color, Twitter handle) lives only in the constants at the top of `app/composables/useSeo.js`; `nuxt.config.ts` imports them. A new project updates them there and replaces the placeholder `public/share.jpg` (1200x630).
-- Global CSS lives in `app/assets/css/` (`main.css` imports `typography.css`, `variables.css`, `tailwind.css`). The root font size is fluid (based on `--size` in `variables.css`), so `rem` values scale with the viewport — prefer `rem` over `px`.
+- Global CSS lives in `app/assets/css/` (`main.css` imports `typography.css`, `variables.css`, `tailwind.css`). The root font size is fluid (based on `--size` in `variables.css`), so `rem` values scale with the viewport — prefer `rem` over `px`. Style with Tailwind utilities first. Colors, fonts and other reused values are declared in `variables.css` and mapped in `tailwind.css`; spacing and sizes stay inline.
 - Layout primitives: `.site-max` (padded container) and `.main-grid` (6-col mobile / 12-col desktop grid) from `main.css`.
 - `<LibraryImage />` for static images (lazy load + fade-in), `<LibraryJesperMedia />` for CMS media objects (responsive image/video, not ready for use).
 - Log every change under `Unreleased` in `CHANGELOG.md` (Keep a Changelog format). Ideas for later go in `BACKLOG.md`, not in code TODOs. Version is in `package.json` (SemVer); on release also update the version and updated badges under the README logo.
@@ -87,4 +87,4 @@ Task playbooks live in [`docs/skills/`](docs/skills/) — one markdown file per 
 
 | Skill | When |
 |-------|------|
-| [css-scale](docs/skills/styling/css-scale.md) | Rem scale, spacing, `text-*`, breakpoints, grid |
+| [tailwind](docs/skills/styling/tailwind.md) | Any Tailwind class or CSS: fluid scale, spacing, `f-*` text styles, colors and variables, breakpoints, grid, hover |

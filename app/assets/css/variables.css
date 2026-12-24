@@ -5,7 +5,14 @@
   --gridGutter: 2rem;
   --bodyFontSize: 1.2rem;
 
+  /* FONTS */
   --font-main: "Azeret Mono", monospace;
+
+  /* COLORS */
+  --color-black: #080808;
+  --color-white: #f7f8f9;
+  --color-grey: #555;
+  --color-debug: #ff0000;
 }
 
 @variant sm {

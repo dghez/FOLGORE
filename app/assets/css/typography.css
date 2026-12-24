@@ -1,8 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&display=swap');
 
 /*
- Add the font, then create the variables in the variables.css file and uin theme in tailwind.css
-*/
+Add the font, then its variable in variables.css and in the theme in tailwind.css
 
 @font-face {
   font-family: "Fiero";
@@ -13,6 +12,11 @@
   font-display: swap;
 } */
 
+/* Text styles: f- is for font. Put them on any tag, the class wins over the tag's style and over utilities */
 .f-h1 {
-  font-size: 10rem;
+  font-size: 6rem;
+
+  @variant sm {
+    font-size: 10rem;
+  }
 }

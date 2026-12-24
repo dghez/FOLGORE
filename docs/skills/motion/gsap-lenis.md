@@ -57,8 +57,8 @@ ScrollTrigger is already synced (`ScrollTrigger.update` on scroll; `refresh` + `
 ```js
 import { gsap } from 'gsap'
 
-tl.masks('.line', {}, 0)
-tl.fadeUps('.block', { stagger: 0.1 }, 0)
+tl.masks('[data-js="line"]', {}, 0)
+tl.fadeUps('[data-js="block"]', { stagger: 0.1 }, 0)
 ```
 
 ## SSR / prerender
@@ -73,3 +73,4 @@ Never read `$scroll`, `$resize`, or `$device` during SSR/prerender. `useNuxtApp(
 
 - [page-transitions](page-transitions.md) — page enter/leave timelines
 - [event-bus](../app/event-bus.md) — `useEvent` / `EVENTS`
+- [tailwind](../styling/tailwind.md#with-gsap) — no `translate-*` / `transition-*` classes on what GSAP animates

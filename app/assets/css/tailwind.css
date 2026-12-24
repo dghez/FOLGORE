@@ -39,12 +39,13 @@
 
 /* ──────────────────────────────────────────────
    THEME: COLORS
+   (values live in variables.css, here they only become classes)
 ────────────────────────────────────────────── */
 @theme {
-    --color-black: #080808;
-    --color-white: #f7f8f9;
-    --color-grey: #555;
-    --color-debug: #ff0000
+    --color-black: var(--color-black);
+    --color-white: var(--color-white);
+    --color-grey: var(--color-grey);
+    --color-debug: var(--color-debug);
 }
 
 /* ──────────────────────────────────────────────
