@@ -27,6 +27,10 @@ export default defineNuxtConfig({
             tailwindcss(),
             ViteYaml(),
         ],
+        // three.js loads after the first paint: found that late, Vite would reload the page in dev
+        optimizeDeps: {
+            include: ['@dghez/keemera', '@dghez/keemera/shards', '@dghez/keemera/helpers', 'three', 'postprocessing'],
+        },
     },
 
     nitro: {

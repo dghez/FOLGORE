@@ -17,5 +17,6 @@ useEvent(EVENTS.APP_RESIZE, onResize)
     <LibraryIntro />
     <Header />
     <slot />
+    <Webgl />
   </div>
 </template>

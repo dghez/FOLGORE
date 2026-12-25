@@ -54,6 +54,12 @@ The middleware emits `PAGE_TRANSITION_{ENTER,LEAVE}_{START,END}` on the event bu
 
 The middleware also ends the first load: the main store's `isFirstLoad` is `true` on a cold load and set to `false` (never back) on the first real navigation, before the new page is created. Pages read it once at setup with `const { isFirstLoad } = useStaticStore('main')` to tell a cold load from a navigation (enter events don't fire on a cold load).
 
+### WebGL (`app/assets/js/webgl/`)
+
+**Before any WebGL work, read every `SKILL.md` in `node_modules/@dghez/keemera/skills/`, then our [keemera](docs/skills/webgl/keemera.md) skill.** The first explain the library, the second how FOLGORE uses it. Keep `@dghez/keemera` pinned to an exact version and don't upgrade it unless asked.
+
+One Keemera instance for the whole site, exported by `Keemera.js` and mounted by `<Webgl />` in the default layout. Components create their objects (`new Logo({ store, el })`) and add them with `keemera.addToPage(route.path, ...objects)`; the page-transition middleware and `<LibraryIntro />` make the pages enter, leave and go. FOLGORE drives its tick and resize. Pages with `definePageMeta({ webgl: true })` show only when their objects are ready. `/keemera` is a demo page: in a new project use the [remove-keemera](docs/skills/webgl/remove-keemera.md) skill, to take out the demo or all of Keemera.
+
 ## Conventions and gotchas
 
 - Site identity (URL, name, description, share image, theme color, Twitter handle) lives only in the constants at the top of `app/composables/useSeo.js`; `nuxt.config.ts` imports them. A new project updates them there and replaces the placeholder `public/share.jpg` (1200x630).
@@ -83,6 +89,13 @@ Task playbooks live in [`docs/skills/`](docs/skills/) — one markdown file per 
 |-------|------|
 | [page-transitions](docs/skills/motion/page-transitions.md) | New or changed page transition / `useTransitionType` / `usePageTransitionEvent` |
 | [gsap-lenis](docs/skills/motion/gsap-lenis.md) | GSAP, Lenis, `$scroll`, ScrollTrigger, ticker |
+
+**`webgl/`** — Keemera, three.js
+
+| Skill | When |
+|-------|------|
+| [keemera](docs/skills/webgl/keemera.md) | 3D object, WebGL image or scene on a page / preload / `keemera.addToPage`. Read the skills in `node_modules/@dghez/keemera/skills/` first |
+| [remove-keemera](docs/skills/webgl/remove-keemera.md) | New project: take out the demo, or everything if it doesn't use WebGL. Also to put Keemera back |
 
 **`styling/`** — CSS, layout, typography
 

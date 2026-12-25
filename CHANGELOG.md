@@ -6,6 +6,11 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Added
 
+- WebGL with [Keemera](https://www.npmjs.com/package/@dghez/keemera): one instance for the whole site (`app/assets/js/webgl/Keemera.js`, `<Webgl />` in the default layout), objects grouped by page with `keemera.addToPage(route.path, ...objects)`
+- `definePageMeta({ webgl: true })`: the page waits for its WebGL objects, on a cold load and on a navigation
+- `/keemera` test page: a preloaded logo (model and gold matcap) and two pictures that load in the background, drawn over their `<img>`, which stays as the fallback
+- `keemera` skill, in the new `webgl/` area
+- `remove-keemera` skill, to take out the demo or all of Keemera and to put it back, and a "New project" step in the README
 - `naming` skill: files, components, refs and stores
 - `BACKLOG.md`, versioning section in the README, this changelog
 - `useSeo`: `og:url`, `twitter:site`, share image width and height
@@ -18,6 +23,8 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Changed
 
+- Page transitions: the middleware makes the WebGL pages leave, enter and go, with its own timelines
+- `<LibraryIntro />` waits for the WebGL objects of the first page, when it has `webgl: true`
 - Page transitions: one file per transition in `app/middleware/transitions/`, chosen with `useTransitionType()`; the middleware keeps only the lifecycle
 - Page transitions: the old page is removed when the enter ends (`PAGE_TRANSITION_LEAVE_END` now fires there), so the two can overlap
 - `css-scale` skill is now `tailwind`: why and how we use Tailwind, where values and styles go, classes that fail silently, GSAP

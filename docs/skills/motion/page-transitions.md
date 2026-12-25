@@ -145,6 +145,8 @@ From `app/plugins/gsap.js` (also see [gsap-lenis](gsap-lenis.md)):
 3. **Fixed elements inside a page**: add `data-js="prevent-sticky-jump"` to them, or they jump when the leaving page gets its transform. The middleware sets their `y`, so don't animate `y` on the same element. Not needed outside the pages (header, menu).
 4. **Navigation lock**: `abortNavigation()` while a transition runs. An error thrown in an `ENTER_END` or `APP_RESIZE` listener stops the middleware before it unlocks, and navigation stays blocked.
 
+5. **WebGL objects** follow the page's `x`, `y` and opacity by themselves. Anything else (scale, clip-path, two pages overlapping) needs `enter` / `leave` in the objects: see [keemera](../webgl/keemera.md).
+
 ## Related
 
 - [gsap-lenis](gsap-lenis.md) — GSAP / Lenis / ScrollTrigger

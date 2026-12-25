@@ -1,6 +1,7 @@
 import { gsap } from 'gsap/all'
 import events, { EVENTS } from '@js/events'
 import { qsa } from '@js/utils/common'
+import keemera from '@js/webgl/Keemera'
 
 import defaultTransition from './transitions/default'
 
@@ -64,6 +65,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
             // the old page goes first, so whoever measures below doesn't find it
             leaveCb?.()
             leaveCb = null
+            keemera.removePage(from.path) // before APP_RESIZE, which measures the final positions
 
             events.emit(EVENTS.PAGE_TRANSITION_ENTER_END, { to, from, el, tl: enterTl })
             // same payload as the resize plugin: listeners destructure it
@@ -76,10 +78,20 @@ export default defineNuxtRouteMiddleware((to, from) => {
             isTransitioning = false // ENABLE TRANSITIONS
         }
 
+        // the page waits for its WebGL objects, while the old one leaves
+        const start = performance.now()
+        if (to.meta.webgl) await keemera.waitForPage(to.path)
+
+        // the time spent waiting comes off the delay: nothing changes when everything was already loaded
+        const transitionTl = transition.enter(el)
+        transitionTl.delay(Math.max(0, transitionTl.delay() - (performance.now() - start) / 1000))
+
         enterTl?.kill()
         enterTl = gsap.timeline()
-            .add(transition.enter(el))
+            .add(transitionTl)
             .call(onComplete) // at the real end of the transition's animation
+
+        keemera.enterPage(to.path, { el, tl: enterTl })
 
         // EMIT EVENT WITH TL HOOK
         await nextTick() // wait until is mounted or it won't listen the event
@@ -116,6 +128,8 @@ export default defineNuxtRouteMiddleware((to, from) => {
         leaveTl = gsap.timeline()
             .add(transition.leave(el))
         leaveCb = onComplete // called by the enter's onComplete: the old page stays until the new one is in
+
+        keemera.leavePage(from.path, { el, tl: leaveTl })
 
         // EMIT EVENT WITH TL HOOK
         await nextTick()

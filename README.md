@@ -91,6 +91,17 @@ Version lives in `package.json` and follows [SemVer](https://semver.org): minor 
 
    
 
+## New project
+
+FOLGORE comes with WebGL ([Keemera](https://www.npmjs.com/package/@dghez/keemera), three.js) and a demo page, `/keemera`. Before starting, ask your agent to follow the [`remove-keemera`](docs/skills/webgl/remove-keemera.md) skill:
+
+- **The project uses WebGL**: "remove the Keemera demo"
+- **It doesn't**: "remove Keemera"
+
+The skills stay in both cases, so an agent can put it back when you need it. Skip this step and every visitor downloads three.js and the files of the demo, even if no page uses them.
+
+
+
 ## Setup
 
 Make sure to install dependencies:
