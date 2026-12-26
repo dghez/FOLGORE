@@ -28,7 +28,8 @@ Plugins provide app-wide singletons via injection. Order matters: `resize` must 
 - `$device` — user agent info (via `detect-ua`) and feature flags (`hasTouch`, `lowPowerMode`, `reducedMotion`, ...)
 - `gsap` — registers `CustomEase` (`snappy`, `expo-hard`, `unmask`) and effects (`masks`, `fadeUps`)
 - `debug` — sets `isDebug` in the Pinia store from the `?debug` query param
-- `disableScrollRestoration`, `ticker` — self-explanatory
+- `disableScrollRestoration` — turns off the browser's own scroll restoration; the router's is turned off in `app/router.options.js`, so pages always open at the top
+- `ticker` — self-explanatory
 
 Because everything is client-only, never access `$scroll`/`$resize`/`$device` in code that runs during SSR/prerender (top-level of `setup` is fine only if the value is used inside callbacks or `onMounted`).
 

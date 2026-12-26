@@ -142,10 +142,11 @@ From `app/plugins/gsap.js` (also see [gsap-lenis](gsap-lenis.md)):
 
 1. **First load**: enter events and `beforeEnter` do **not** run on a cold visit. First-paint motion goes in `onMounted` or Intro. To branch on how a page was opened, read `isFirstLoad` (see above).
 2. **Scroll**: `onBeforeLeave` stops Lenis, reads `$scroll.y`, jumps to `0` and offsets the leaving page by `-y`. It must stay synchronous, or the new page shows at the old offset. Do not call `window.scrollTo` during transitions.
-3. **Fixed elements inside a page**: add `data-js="prevent-sticky-jump"` to them, or they jump when the leaving page gets its transform. The middleware sets their `y`, so don't animate `y` on the same element. Not needed outside the pages (header, menu).
-4. **Navigation lock**: `abortNavigation()` while a transition runs. An error thrown in an `ENTER_END` or `APP_RESIZE` listener stops the middleware before it unlocks, and navigation stays blocked.
+3. **Always at the top**: every page opens at the top, back / forward and reload included. Two places do it, keep both: `app/router.options.js` replaces Nuxt's `scrollBehavior`, which goes back to the saved position, and the `disableScrollRestoration` plugin turns off the browser's own. `#anchor` links work in the same page and on a cold load; a link to another page's anchor opens that page at the top. On touch the router can't move the `[data-mobile-scroll]` wrapper: use `$scroll.to('#anchor')`.
+4. **Fixed elements inside a page**: add `data-js="prevent-sticky-jump"` to them, or they jump when the leaving page gets its transform. The middleware sets their `y`, so don't animate `y` on the same element. Not needed outside the pages (header, menu).
+5. **Navigation lock**: `abortNavigation()` while a transition runs. An error thrown in an `ENTER_END` or `APP_RESIZE` listener stops the middleware before it unlocks, and navigation stays blocked.
 
-5. **WebGL objects** follow the page's `x`, `y` and opacity by themselves. Anything else (scale, clip-path, two pages overlapping) needs `enter` / `leave` in the objects: see [keemera](../webgl/keemera.md).
+6. **WebGL objects** follow the page's `x`, `y` and opacity by themselves. Anything else (scale, clip-path, two pages overlapping) needs `enter` / `leave` in the objects: see [keemera](../webgl/keemera.md).
 
 ## Related
 

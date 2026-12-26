@@ -42,6 +42,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Fixed
 
+- Pages always open at the top: back and forward went back to the saved scroll position (`app/router.options.js`)
 - `useEvent` and `usePageTransitionEvent` default to `PRIORITY.instant`; the uppercase key they used didn't exist
 - Classes Tailwind doesn't know replaced: `l-0 t-0` with `left-0 top-0` in the Header, `bg-purple` with `bg-debug` in `LibraryJesperMedia`
 - `--ease-DEFAULT` removed from `tailwind.css`, it had no effect
