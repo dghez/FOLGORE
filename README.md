@@ -118,6 +118,8 @@ Start the development server on `http://localhost:3000`:
 pnpm dev
 ```
 
+If port 3000 is taken, the server automatically starts on the next free one (3001, 3002, ...). The URL is printed in the terminal.
+
 ## Production
 
 Build the application for production:

@@ -35,6 +35,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 - `docs/skills/` playbooks grouped by area: `app/`, `motion/`, `styling/`
 - README header (logo that follows the GitHub light/dark theme, tagline, badges) and intro line
 - `pnpm dev` runs with `--host`, to open the site from a phone on the same network
+- README and `AGENTS.md` say that `pnpm dev` automatically uses the next free port when 3000 is taken
 - pnpm instead of npm (`pnpm-lock.yaml`, `pnpm-workspace.yaml`), Node 22.24.0 in `.nvmrc`
 - Site identity lives only in the `useSeo.js` constants, imported by `nuxt.config.ts`
 - `useSeo` only sets the tags a page overrides; titles read `WEBSITE NAME - Page`

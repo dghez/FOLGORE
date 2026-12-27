@@ -4,7 +4,7 @@ Nuxt 4 starter for creative/animation-heavy websites: Lenis smooth scroll, GSAP,
 
 ## Commands
 
-- `pnpm dev` — dev server on http://localhost:3000
+- `pnpm dev` — dev server on http://localhost:3000. If the port is taken, Nuxt automatically uses the next free one (3001, 3002, ...): read the URL it prints
 - `pnpm generate` — static production build (this is the deploy target, not `build`)
 - `pnpm preview` — preview the generated output
 - Node version is pinned in `.nvmrc`
