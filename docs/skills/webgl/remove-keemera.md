@@ -55,7 +55,7 @@ Then [check](#check).
    | File | What goes |
    |---|---|
    | `app/components/Header/index.vue` | the link to `/keemera` |
-   | `app/layouts/default.vue` | `<Webgl />` |
+   | `app/layouts/default.vue` | `<Webgl />`, and the class on the root `<div>` |
    | `nuxt.config.ts` | `vite.optimizeDeps` with its comment |
    | `app/components/Library/Intro/index.vue` | everything about Keemera, see below |
    | `app/middleware/page-transition.global.js` | the import, the four `keemera.*` calls and the wait, see below |

@@ -13,7 +13,7 @@ useEvent(EVENTS.APP_RESIZE, onResize)
 </script>
 
 <template>
-  <div>
+  <div class="has-not-hover:relative">
     <LibraryIntro />
     <Header />
     <slot />

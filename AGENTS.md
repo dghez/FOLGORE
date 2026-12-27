@@ -59,7 +59,7 @@ The middleware also ends the first load: the main store's `isFirstLoad` is `true
 
 **Before any WebGL work, read every `SKILL.md` in `node_modules/@dghez/keemera/skills/`, then our [keemera](docs/skills/webgl/keemera.md) skill.** The first explain the library, the second how FOLGORE uses it. Keep `@dghez/keemera` pinned to an exact version and don't upgrade it unless asked.
 
-One Keemera instance for the whole site, exported by `Keemera.js` and mounted by `<Webgl />` in the default layout. Components create their objects (`new Logo({ store, el })`) and add them with `keemera.addToPage(route.path, ...objects)`; the page-transition middleware and `<LibraryIntro />` make the pages enter, leave and go. FOLGORE drives its tick and resize. Pages with `definePageMeta({ webgl: true })` show only when their objects are ready. `/keemera` is a demo page: in a new project use the [remove-keemera](docs/skills/webgl/remove-keemera.md) skill, to take out the demo or all of Keemera.
+One Keemera instance for the whole site, exported by `Keemera.js` and mounted by `<Webgl />` in the default layout. Components create their objects (`new Logo({ store, el })`) and add them with `keemera.addToPage(route.path, ...objects)`; the page-transition middleware and `<LibraryIntro />` make the pages enter, leave and go. FOLGORE drives its tick and resize. On touch the canvas scrolls with the page instead of staying fixed, so objects don't trail behind their boxes. Pages with `definePageMeta({ webgl: true })` show only when their objects are ready. `/keemera` is a demo page: in a new project use the [remove-keemera](docs/skills/webgl/remove-keemera.md) skill, to take out the demo or all of Keemera.
 
 ## Conventions and gotchas
 

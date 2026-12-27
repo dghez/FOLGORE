@@ -163,6 +163,22 @@ export default class Scene extends Group {
 
 There is one camera, set to follow the HTML: a scene with its own moving camera needs `setRenderFunction` and isn't covered here.
 
+## On touch: the canvas scrolls with the page
+
+A finger also moves the page between two frames. A fixed canvas waits for the next one, and the objects trail behind their boxes. So on touch the canvas scrolls with the page, and `Keemera.js` brings it back over the screen on every tick. It's Lusion's technique: [WebGL-Scroll-Sync](https://github.com/lusionltd/WebGL-Scroll-Sync). On desktop Lenis moves the page in the same frame as the render, and the canvas stays fixed.
+
+Objects don't notice: 0,0 is still the middle of the screen, and `state.height` its height. But the canvas is taller than the screen, by 10% above and 10% below, or a fast scroll would show its edges. If they still show on a real phone, raise `TOUCH_PADDING` in `Keemera.js`. What to know:
+
+- **Render targets** take their size from `gl.getDrawingBufferSize()`, not from `state.width` and `state.height`. `uniforms.resolution` already has the height of the canvas.
+- **A raycast from the mouse** needs its `y` on the canvas: `mouse.static.y * height / uniforms.resolution.value.y`.
+- **A new layout** with `<Webgl />` needs a `relative` root on touch, as in `default.vue`.
+
+**To check the sync**, put `outline outline-debug` on the boxes and flick hard on a real phone: emulated touch doesn't scroll like a finger. A picture fills its box, so any gap from the line is lag. Put the outline on the wrapper, not on the `<img>`, which is hidden once the WebGL one is ready. Use an outline, not a border, which takes up space in the layout.
+
+**Before changing it**, read the `canvas-scroll` skill (SUBSTRATO) if you have it, for the reasons and the measurements. It's already done in `Keemera.js`: don't add it again. Where the two differ, this file wins: here the canvas is in `dvh`, because the page scrolls inside a wrapper and the browser bars stay put.
+
+**A scene that must stay still on the screen**, such as a background, shakes on this canvas. If the site has one, go back to the fixed canvas: take the `has-not-hover:` classes out of `<Webgl />`, and the line that calls `#fitCanvas` out of `#listen` in `Keemera.js`.
+
 ## Page transitions
 
 `page-transition.global.js` calls `leavePage`, `waitForPage`, `enterPage` and `removePage`. On a cold load `<LibraryIntro />` calls `waitForPage` and `enterPage`: that's the part each project rewrites.

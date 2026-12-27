@@ -8,6 +8,10 @@ const PRELOAD = [
 
 const EMPTY_PAGE_WARNING = 3000
 
+// touch only: canvas above and below the screen, in screens, so a fast scroll doesn't show its edges.
+// Raise it only if they show on a real phone: every bit is more pixels to draw
+const TOUCH_PADDING = 0.1
+
 // an error thrown here would leave the page transition halfway, and the navigation locked
 const safely = (callback) => {
     try {
@@ -36,6 +40,8 @@ class Keemera {
     #opacity = 1
     #isRunning = false
     #wrapper = null
+    #isTouch = false
+    #padding = 0
     #mountId = 0
     #waiting = new Map() // route.path → called when the page gets its objects
     #unsubscribers = []
@@ -82,7 +88,7 @@ class Keemera {
 
             this.#Page = Page
             this.#wrapper = wrapper
-            this.#listen(app, library.EVENTS)
+            this.#listen(app, library)
 
             await app.ready
             if (id !== this.#mountId) return
@@ -183,8 +189,9 @@ class Keemera {
         const page = this.pages.get(path)
         if (!page) return
 
-        // the middleware has just reset the scroll and moved the page: measure again, once
+        // the middleware has just reset the scroll and moved the page: the canvas goes with them, and measure again, once
         this.app.setScroll(this.#scroll)
+        this.#moveCanvas()
         page.follow(el)
         safely(() => page.resize(this.#state))
         safely(() => page.leave({ tl }))
@@ -219,7 +226,7 @@ class Keemera {
 
     /** LOOP */
 
-    #listen(app, KEEMERA_EVENTS) {
+    #listen(app, { EVENTS: KEEMERA_EVENTS, PRIORITY: KEEMERA_PRIORITY }) {
         const onTick = ({ y }) => {
             this.#scroll = y
             if (this.app) this.#tick()
@@ -242,6 +249,7 @@ class Keemera {
         ]
 
         // removed by app.destroy()
+        app.events.on(KEEMERA_EVENTS.APP_RESIZE, () => this.#fitCanvas(app.store), KEEMERA_PRIORITY.first)
         app.events.on(KEEMERA_EVENTS.APP_TICK, this.#updatePages)
         app.events.on(KEEMERA_EVENTS.APP_RESIZE, this.#resizePages)
     }
@@ -259,8 +267,39 @@ class Keemera {
         if (!this.#isRunning) this.app.time.resume()
         this.#isRunning = hasPages
 
+        // the same scroll moves the canvas and places the objects: that's what keeps them on their boxes
         this.app.setScroll(this.#scroll)
+        this.#moveCanvas()
         this.app.tick()
+    }
+
+    /** CANVAS */
+
+    // Keemera has just made the canvas as big as the screen. On touch it also gets the padding, and the camera
+    // keeps its frame: 0,0 is still the middle of the screen, and state.height the height of the screen
+    #fitCanvas({ gl, camera, viewport, uniforms }) {
+        const { width, height, isTouch } = viewport
+        this.#isTouch = isTouch
+
+        if (!isTouch) {
+            camera.clearViewOffset()
+            this.#wrapper.style.transform = ''
+            return
+        }
+
+        this.#padding = Math.round(height * TOUCH_PADDING)
+        const canvasHeight = height + this.#padding * 2
+
+        gl.setSize(width, canvasHeight)
+        camera.setViewOffset(width, height, 0, -this.#padding, width, canvasHeight)
+        uniforms.resolution.value.y = canvasHeight // shaders divide gl_FragCoord by it
+    }
+
+    // on touch the canvas scrolls with the page: this brings it back over the screen
+    #moveCanvas() {
+        if (!this.#isTouch) return
+
+        this.#wrapper.style.transform = `translate3d(0, ${this.#scroll - this.#padding}px, 0)`
     }
 
     #updatePages = (state) => {
