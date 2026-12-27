@@ -43,6 +43,7 @@ All notable changes to FOLGORE. Format based on [Keep a Changelog](https://keepa
 
 ### Fixed
 
+- The browser bar of Android Chrome stays put while scrolling: the mobile scroll wrapper is 2px taller than the screen, or Chrome treats it as the page. At its ends the scroll doesn't pass to the page
 - Pages always open at the top: back and forward went back to the saved scroll position (`app/router.options.js`)
 - `useEvent` and `usePageTransitionEvent` default to `PRIORITY.instant`; the uppercase key they used didn't exist
 - Classes Tailwind doesn't know replaced: `l-0 t-0` with `left-0 top-0` in the Header, `bg-purple` with `bg-debug` in `LibraryJesperMedia`

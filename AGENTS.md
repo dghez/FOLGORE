@@ -24,7 +24,7 @@ Nuxt 4 starter for creative/animation-heavy websites: Lenis smooth scroll, GSAP,
 Plugins provide app-wide singletons via injection. Order matters: `resize` must load before `scroll`, and `scroll` before `ticker`.
 
 - `$resize` — window dimensions and breakpoints (`ww`, `wh`, `small`, `mouse`, `bounds`, and `reactiveMouse`, the ref to watch), plus `add(cb)`/`remove(cb)` for resize callbacks. Driven by a debounced `ResizeObserver`.
-- `$scroll` — Lenis instance (`lenis`), current position (`y`), and `to(target, duration)` for animated scrolling. Lenis is driven by the GSAP ticker and keeps ScrollTrigger in sync. It scrolls the window on desktop and the `[data-mobile-scroll]` wrapper in `app.vue` on touch, and is recreated when the device switches: read `$scroll.lenis` each time, don't store it.
+- `$scroll` — Lenis instance (`lenis`), current position (`y`), and `to(target, duration)` for animated scrolling. Lenis is driven by the GSAP ticker and keeps ScrollTrigger in sync. It scrolls the window on desktop and the `[data-mobile-scroll]` wrapper in `app.vue` on touch (2px taller than the screen, or Android Chrome scrolls its browser bar away), and is recreated when the device switches: read `$scroll.lenis` each time, don't store it.
 - `$device` — user agent info (via `detect-ua`) and feature flags (`hasTouch`, `lowPowerMode`, `reducedMotion`, ...)
 - `gsap` — registers `CustomEase` (`snappy`, `expo-hard`, `unmask`) and effects (`masks`, `fadeUps`)
 - `debug` — sets `isDebug` in the Pinia store from the `?debug` query param

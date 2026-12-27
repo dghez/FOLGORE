@@ -32,7 +32,7 @@ body {
     background: var(--color-black);
 }
 
-/* touch: only [data-mobile-scroll] scrolls (see app.vue). Lock html too, not just body, so the browser bar stays put.
+/* touch: only [data-mobile-scroll] scrolls (see app.vue). Lock html too, not just body.
    :has keeps the page scrollable if a project removes the wrapper */
 @variant has-not-hover {
     html:has([data-mobile-scroll]),
